@@ -152,7 +152,7 @@ export async function validateMp4(file) {
 async function saveState(file, state) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const temp = `${file}.${process.pid}.tmp`;
-  await fs.writeFile(temp, JSON.stringify(state, null, 2) + "\n");
+  const { file: _cachePath, ...serializable } = state;\n  await fs.writeFile(temp, JSON.stringify(serializable, null, 2) + "\n");
   await fs.rename(temp, file);
 }
 
@@ -197,37 +197,63 @@ async function renderOne(project, episode, state, opts) {
 }
 
 async function concat(results, episode, state) {
-  if (results.length < 2) return;
+  if (!results.length) return;
   const sig = crypto.createHash("sha256").update(JSON.stringify(results.map(x => [x.key, x.digest, x.valid.bytes]))).digest("hex");
   const final = path.join(episode, "final.mp4");
   if (state.master?.status === "completed" && state.master.signature === sig && await exists(final)) {
     try { await validateMp4(final); console.log("[CACHE] final.mp4: unchanged"); return; } catch {}
   }
-  const list = path.join(episode, "renders", `.concat-${process.pid}.txt`);
-  const temp = `${final}.${process.pid}.tmp.mp4`;
-  await fs.writeFile(list, results.map(x => `file '${x.output.replaceAll("\\", "/").replaceAll("'", "'\\''")}'`).join("\n") + "\n");
-  state.master = { status: "running", signature: sig }; await saveState(state.file, state);
+
+  if (results.length === 1) {
+    const temp = final + "." + process.pid + ".tmp.mp4";
+    state.master = { status: "running", signature: sig };
+    await saveState(state.file, state);
+    try {
+      await fs.copyFile(results[0].output, temp);
+      await validateMp4(temp);
+      await fs.rm(final, { force: true });
+      await fs.rename(temp, final);
+      state.master = { status: "completed", signature: sig, completedAt: new Date().toISOString() };
+      await saveState(state.file, state);
+      console.log("[OK] Master copied from the only chapter without re-encoding.");
+    } catch (e) {
+      await fs.rm(temp, { force: true });
+      state.master = { status: "failed", signature: sig, error: e.message };
+      await saveState(state.file, state);
+      throw e;
+    }
+    return;
+  }
+
+  const list = path.join(episode, "renders", ".concat-" + process.pid + ".txt");
+  const temp = final + "." + process.pid + ".tmp.mp4";
+  await fs.writeFile(list, results.map(x => "file '" + x.output.replaceAll("\\", "/").replaceAll("'", "'\\''") + "'").join("\n") + "\n");
+  state.master = { status: "running", signature: sig };
+  await saveState(state.file, state);
   try {
     try {
       await run("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", temp], ROOT);
       await validateMp4(temp);
     } catch (e) {
-      console.warn(`[WARN] Stream-copy concat failed; normalizing: ${e.message}`);
+      console.warn("[WARN] Stream-copy concat failed; normalizing: " + e.message);
       await fs.rm(temp, { force: true });
       await run("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", list, "-map", "0:v:0", "-map", "0:a?", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-r", "60", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", temp], ROOT);
       await validateMp4(temp);
     }
-    await fs.rm(final, { force: true }); await fs.rename(temp, final);
+    await fs.rm(final, { force: true });
+    await fs.rename(temp, final);
     state.master = { status: "completed", signature: sig, completedAt: new Date().toISOString() };
     await saveState(state.file, state);
-    console.log(`[OK] Master: ${path.relative(ROOT, final)}`);
+    console.log("[OK] Master: " + path.relative(ROOT, final));
   } catch (e) {
     await fs.rm(temp, { force: true });
     state.master = { status: "failed", signature: sig, error: e.message };
-    await saveState(state.file, state); throw e;
-  } finally { await fs.rm(list, { force: true }); }
+    await saveState(state.file, state);
+    throw e;
+  } finally {
+    await fs.rm(list, { force: true });
+  }
 }
-
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
   if (opts.help) { console.log("Usage: node scripts/render-pipeline.mjs --episode episodes/<slug> [--quality draft|standard|high] [--workers 1] [--docker] [--force]"); return 0; }
