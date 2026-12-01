@@ -11,12 +11,12 @@ Produzir documentários narrados com motion graphics vetorial 2D, diagramas, map
 - Master: **1920×1080, 16:9, 60 FPS, MP4/H.264, AAC estéreo 48 kHz**.
 - Motor: **HyperFrames** (HTML/CSS/SVG/JS + GSAP) e FFmpeg para finishing/concatenação.
 - Render final: passar `--fps 60` explicitamente, mesmo quando `data-fps="60"` existir.
-- Render local inicial: um worker; não presumir GPU disponível.
+- Render padrão: usar `scripts/render-pipeline.mjs` com um worker. O render cloud recomendado roda no GitHub Actions em Docker; não presumir GPU disponível.
 - Áudio: voz sempre inteligível; música abaixo da voz; SFX discretos, justificados por ações visíveis. Sem phonk por padrão. Não fabricar bipes com osciladores.
 - Episódios longos: dividir por capítulos e cenas; nunca tentar renderizar um documentário inteiro de 20–30 minutos em uma única composição durante o primeiro ciclo.
 - Tudo precisa ser determinístico por frame: sem `Date.now()`, `Math.random()` sem seed, timers, fetch de rede no render ou animações infinitas.
 
-## Fluxo obrigatório
+## Execução em ambiente cloud\n\n- O agente de IA é responsável por pesquisa, roteiro, storyboard, assets, composições e revisão documental. Não dependa de renderização final dentro da sandbox do agente.\n- Para render pesado, entregue os arquivos do episódio em uma branch e use `.github/workflows/render-cloud.yml` (ver `docs/CLOUD_RENDERING.md`).\n- O workflow usa `scripts/render-pipeline.mjs`: cache por fingerprint, render por capítulo, retomada após falhas, validação via `ffprobe` e montagem do master.\n- Se a sandbox atual tiver Chrome, FFmpeg e RAM suficientes, um piloto local pode ser feito; a falta desses recursos não deve bloquear a pré-produção nem ser mascarada como render concluído.\n\n## Fluxo obrigatório
 
 1. **Inspeção:** confira `references/reference-manifest.json`; veja os contact sheets e, quando necessário, abra os MP4 locais para entender ritmo, composição e recorrência de elementos. Não trate os arquivos de 30 FPS como referência de cadência de destino: nosso alvo é 60 FPS.
 2. **Pesquisa:** busque fontes primárias para alegações factuais. Mantenha cada alegação ligada a URL, instituição, data e trecho de suporte em `FACT-CHECK.md`. Não invente estatísticas, falas, documentos, imagens históricas ou pensamentos de pessoas.
@@ -25,10 +25,10 @@ Produzir documentários narrados com motion graphics vetorial 2D, diagramas, map
 5. **Storyboard:** criar `STORYBOARD.md` com uma linha por cena: id, capítulo, tempo, duração, fala, visual, classe do material, source/sourceUrl, composição, câmera, transição, efeitos, música, SFX e textos na tela.
 6. **Imagens reais:** criar `ASSET-REQUESTS.json` só para cenas que realmente precisam de fotografias, objetos, lugares ou documentos reais. Usar `scripts/media_assets.py search-plan`, revisar contact sheets e páginas originais, aprovar IDs exatos em `APPROVED-ASSETS.json` e executar `download-approved`. Nunca usar o primeiro resultado automaticamente. Todo arquivo precisa do sidecar de direitos e do `ASSET-REGISTER.json`/`CREDITS.md`. Gráficos, mapas de pontos e diagramas continuam sendo desenhados com SVG/dados geográficos, não substituídos por screenshots.
 7. **Style lock:** usar `docs/STYLE_GUIDE.md` e `config/visual-style.json`. Todos os capítulos reutilizam os mesmos tokens, componentes, fontes e movimentos.
-8. **Capítulo piloto:** criar 30–60 segundos, renderizar a 60 FPS, abrir o MP4 e contact sheet. Corrigir antes de produzir o restante.
+8. **Capítulo piloto:** criar 30–60 segundos, executar `hyperframes check --json --snapshots`, renderizar a 60 FPS em ambiente compatível e inspecionar o MP4/contact sheet. Se a sandbox não tiver browser/recursos, preparar o piloto e enviar para o workflow cloud; nunca alegar que foi renderizado sem validar o arquivo.
 9. **Produção por capítulos:** cada capítulo gera assets, timeline, render, relatório de revisão e manifesto de direitos.
 10. **Sound design:** planejar cues por cena, usar a skill SFX instalada, verificar a licença de cada item e medir o MP4 final. O usuário deve ouvir os trechos críticos com fones; medições não substituem audição humana.
-11. **QC e entrega:** HyperFrames `lint`, `check`, `snapshot --review`; `ffprobe` confirma 1920×1080 e 60 FPS; medir loudness e true peak; revisar texto, cortes, cenas vazias, áudio e continuidade.
+11. **QC e entrega:** HyperFrames `check --json --snapshots` (já inclui lint); `ffprobe` confirma 1920×1080 e 60 FPS; medir loudness e true peak; revisar texto, cortes, cenas vazias, áudio e continuidade.
 
 ## Linguagem visual
 
