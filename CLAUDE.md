@@ -1,6 +1,6 @@
 # CLAUDE.md — contrato obrigatório de produção
 
-Leia este arquivo antes de qualquer tarefa. A autoridade visual primária é docs/DIPLOMATA_VISUAL_LOCK.md; em caso de conflito, prevalecem o visual lock e config/visual-style.json. Leia também `docs/IMAGE_ASSET_WORKFLOW.md`, `docs/REFERENCE_ANALYSIS.md`, `docs/STYLE_GUIDE.md`, `docs/PRODUCTION_PIPELINE.md`, `docs/UPSTREAM_REPOSITORIES.md`, `docs/ASSET_AND_LICENSE_POLICY.md`, `docs/IMAGE_ACQUISITION.md`, `docs/IMAGE_ASSET_WORKFLOW.md` e os arquivos `config/*.json` relevantes.
+Leia este arquivo antes de qualquer tarefa. A autoridade visual primária é docs/DIPLOMATA_VISUAL_LOCK.md; em caso de conflito, prevalecem o visual lock e config/visual-style.json. Leia também `docs/DIPLOMATA_VISUAL_LOCK.md`, `docs/IMAGE_ASSET_WORKFLOW.md`, `docs/REFERENCE_ANALYSIS.md`, `docs/STYLE_GUIDE.md`, `docs/PRODUCTION_PIPELINE.md`, `docs/UPSTREAM_REPOSITORIES.md`, `docs/ASSET_AND_LICENSE_POLICY.md`, `docs/IMAGE_ACQUISITION.md`, `docs/IMAGE_ASSET_WORKFLOW.md` e os arquivos `config/*.json` relevantes.
 
 ## Missão
 
