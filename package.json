@@ -1,17 +1,17 @@
 {
   "name": "claude-docufilm-60fps",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Long-form documentary motion graphics starter for HyperFrames at 1920x1080 60fps",
+  "description": "Cloud-first documentary motion graphics pipeline for HyperFrames at 1920x1080 60fps",\n  "engines": {\n    "node": ">=22.19.0"\n  },
   "scripts": {
-    "check": "npx hyperframes lint && npx hyperframes check --json",
-    "render:pilot": "npx hyperframes render --fps 60 --quality draft --workers 1 --output renders/pilot-60fps.mp4",
-    "render:final": "npx hyperframes render --fps 60 --quality delivery --workers 1 --output renders/final-60fps.mp4"
+    "check": "hyperframes check --json --snapshots",\n    "doctor": "hyperframes doctor",\n    "test:render": "node --test scripts/tests/*.test.mjs",
+    "render:pilot": "node scripts/render-pipeline.mjs --project project-template --quality draft --workers 1",
+    "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",\n    "render:episode": "node scripts/render-pipeline.mjs"
   },
   "dependencies": {
     "d3": "latest",
     "gsap": "latest",
-    "roughjs": "latest"
+    "roughjs": "latest",\n    "hyperframes": "0.10.4"
   }
 }
