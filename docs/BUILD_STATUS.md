@@ -7,6 +7,11 @@
 - project-template now demonstrates the new visual language rather than the previous muted academic card layout.
 - The visual reference package is not a factual source. Its approximate Cold War values and narration must be independently verified before reuse.
 
+## Reusable motion components
+
+- `src/components/diplomata-motion.js` provides deterministic `lineDraw`, `reveal`, `animateCounter`, `focusCamera`, `seededPoints` and `nodeDiagram` helpers. The component registry distinguishes implemented helpers from planned components.
+- Unit tests cover timing, fixed seeds, explicit GSAP states and argument validation.
+
 ## Production and rendering
 
 - scripts/render-pipeline.mjs renders each chapter independently, reuses valid unchanged chapters and resumes after failures.
