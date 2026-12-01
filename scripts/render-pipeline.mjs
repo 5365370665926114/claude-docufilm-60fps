@@ -152,7 +152,8 @@ export async function validateMp4(file) {
 async function saveState(file, state) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const temp = `${file}.${process.pid}.tmp`;
-  const { file: _cachePath, ...serializable } = state;\n  await fs.writeFile(temp, JSON.stringify(serializable, null, 2) + "\n");
+  const { file: _cachePath, ...serializable } = state;
+  await fs.writeFile(temp, JSON.stringify(serializable, null, 2) + "\n");
   await fs.rename(temp, file);
 }
 
