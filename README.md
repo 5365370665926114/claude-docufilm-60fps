@@ -1,10 +1,10 @@
 # Claude DocuFilm 60 FPS
 
-**Kit central para produzir documentários explicativos em motion graphics com Claude Code — 1920×1080, 60 FPS.**
+**Kit cloud-first para produzir documentários explicativos em motion graphics com agentes de IA e renderização em nuvem — 1920×1080, 60 FPS.**
 
 Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização no Windows, e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
 
-> **Comece por `CLAUDE.md`.** Abra a pasta inteira no Claude Code e peça: “Leia CLAUDE.md e prepare o primeiro episódio seguindo o pipeline do repositório”.
+> **Comece por `CLAUDE.md`.** Use Claude Web ou outro agente conectado ao repositório para preparar o episódio. A renderização pesada deve rodar separadamente pelo GitHub Actions, não depender da sandbox do agente.
 
 ## O que já está dentro
 
@@ -19,7 +19,7 @@ Este repositório reúne a direção de arte extraída dos dois vídeos de refer
 - `package.json` com GSAP, D3 e Rough.js para expandir a biblioteca de componentes.
 - Catálogo de projetos upstream e licenças em `docs/UPSTREAM_REPOSITORIES.md` e `docs/ASSET_AND_LICENSE_POLICY.md`.
 
-## Instalação — Windows 10/11
+## Fluxo recomendado — agente na nuvem + render cloud\n\n1. Peça ao agente de IA para criar o episódio em `episodes/<slug>/`, com capítulos HyperFrames independentes.\n2. Envie os arquivos do episódio para uma branch do repositório. Não envie MP4s renderizados.\n3. No GitHub, abra **Actions → Cloud render → Run workflow**, selecione a branch e informe a pasta do episódio (por exemplo `episodes/comunismo-5-minutos`).\n4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações e publica os MP4s como artifact para download.\n\nDetalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.\n\n## Instalação opcional — Windows 10/11
 
 Pré-requisitos recomendados:
 
@@ -52,7 +52,7 @@ O script cria `claude-docufilm-60fps` como **privado** e envia o conteúdo, incl
 
 ## Como pedir um episódio
 
-No Claude Code, já dentro desta pasta:
+No seu agente de IA, com acesso ao repositório:
 
 ```text
 Leia CLAUDE.md e todos os documentos que ele referencia. Analise as referências locais.
