@@ -237,7 +237,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: render-${{ matrix.slug }}-*
-          path: ${{ matrix.episode }}/renders
+          path: ${{ matrix.episode }}
           merge-multiple: true
 
       - name: Install FFmpeg if needed
