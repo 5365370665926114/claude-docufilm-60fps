@@ -49,7 +49,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.19.0
-          cache: npm
 
       - name: Restore render cache
         uses: actions/cache/restore@v4
@@ -62,6 +61,14 @@ jobs:
           restore-keys: |
             docufilm-${{ inputs.episode_path }}-${{ github.ref_name }}-
             docufilm-${{ inputs.episode_path }}-
+
+      - name: Restore npm download cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: docufilm-npm-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            docufilm-npm-${{ runner.os }}-
 
       - name: Install FFmpeg
         run: |
