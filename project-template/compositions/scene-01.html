@@ -27,13 +27,13 @@ svg{position:absolute;inset:0;width:1920px;height:1080px}
 <filter id="softRed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <g opacity=".55"><circle class="dot" cx="114" cy="112" r="2"/><circle class="dot" cx="172" cy="216" r="1.5"/><circle class="dot" cx="612" cy="140" r="1.5"/><circle class="dot" cx="986" cy="906" r="2"/><circle class="dot" cx="1772" cy="154" r="2"/><circle class="dot" cx="1660" cy="910" r="1.5"/><circle class="dot" cx="1308" cy="94" r="1.5"/><circle class="dot" cx="92" cy="904" r="2"/></g>
-<text id="eyebrow" class="eyebrow clip" x="156" y="170" data-start=".15" data-duration="4.5">DOSSIÊ / CONTEXTO / ANÁLISE</text>
-<path id="eyebrow-line" class="cyan-line clip" d="M156 198H575" stroke-dasharray="419" stroke-dashoffset="419" data-start=".25" data-duration="4.5"/>
-<text id="hero-number" class="hero-number clip" x="142" y="468" data-start=".45" data-duration="5">01</text>
-<text id="hero-word" class="hero-word clip" x="154" y="590" data-start=".7" data-duration="5">O PONTO</text>
-<text id="headline" class="headline clip" x="158" y="688" data-start="1" data-duration="5">Uma história começa com uma pergunta.</text>
-<text id="support-1" class="support clip" x="158" y="750" data-start="1.2" data-duration="5">Cada elemento visual deve explicar a narração.</text>
-<text id="support-2" class="support clip" x="158" y="794" data-start="1.35" data-duration="5">Substitua pelo conteúdo verificado do episódio.</text>
+<text id="eyebrow" class="eyebrow clip" x="220" y="170" data-start=".15" data-duration="4.5">DOSSIÊ / CONTEXTO / ANÁLISE</text>
+<path id="eyebrow-line" class="cyan-line clip" d="M220 198H639" stroke-dasharray="419" stroke-dashoffset="419" data-start=".25" data-duration="4.5"/>
+<text id="hero-number" class="hero-number clip" x="220" y="468" data-start=".45" data-duration="5">01</text>
+<text id="hero-word" class="hero-word clip" x="220" y="590" data-start=".7" data-duration="5">O PONTO</text>
+<text id="headline" class="headline clip" x="220" y="688" data-start="1" data-duration="5">Uma história começa com uma pergunta.</text>
+<text id="support-1" class="support clip" x="220" y="750" data-start="1.2" data-duration="5">Cada elemento visual deve explicar a narração.</text>
+<text id="support-2" class="support clip" x="220" y="794" data-start="1.35" data-duration="5">Substitua pelo conteúdo verificado do episódio.</text>
 <g id="target-system" class="clip" data-start=".8" data-duration="8">
 <circle cx="1425" cy="520" r="300" fill="url(#targetFill)"/>
 <circle id="ring-outer" class="red-thin" cx="1425" cy="520" r="270"/>
@@ -45,8 +45,8 @@ svg{position:absolute;inset:0;width:1920px;height:1080px}
 <circle id="route-point-a" cx="1155" cy="780" r="7" fill="#46E1FF"/><circle id="route-point-b" cx="1605" cy="355" r="7" fill="#46E1FF"/>
 <text class="tag" x="1335" y="205">PONTO DE FOCO</text><text class="meta" x="1330" y="910">DIAGRAMA ILUSTRATIVO</text>
 </g>
-<path id="bottom-rule" class="blue-line clip" d="M156 920H1764" stroke-dasharray="1608" stroke-dashoffset="1608" data-start="2" data-duration="5"/>
-<text id="footer" class="meta clip" x="158" y="965" data-start="2.4" data-duration="4">MODELO VISUAL · NÃO CONTÉM DADOS HISTÓRICOS</text>
+<path id="bottom-rule" class="blue-line clip" d="M220 910H1700" stroke-dasharray="1480" stroke-dashoffset="1480" data-start="2" data-duration="5"/>
+<text id="footer" class="meta clip" x="220" y="950" data-start="2.4" data-duration="4">MODELO VISUAL · NÃO CONTÉM DADOS HISTÓRICOS</text>
 </svg></div>
 <script>
 const tl=gsap.timeline({paused:true});
@@ -59,7 +59,7 @@ tl.fromTo('#ring-mid',{strokeDashoffset:1288},{strokeDashoffset:0,duration:1.1,e
 tl.fromTo('#ring-core',{opacity:0,scale:.7,transformOrigin:'center'},{opacity:1,scale:1,duration:.45,ease:'back.out(1.4)'},1.25);
 tl.fromTo('#target-route',{strokeDashoffset:620},{strokeDashoffset:0,duration:1.25,ease:'power2.inOut'},1.55);
 tl.fromTo(['#route-point-a','#route-point-b'],{opacity:0,scale:.5,transformOrigin:'center'},{opacity:1,scale:1,duration:.3,stagger:.35,ease:'power2.out'},2.2);
-tl.fromTo('#bottom-rule',{strokeDashoffset:1608},{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},2);
+tl.fromTo('#bottom-rule',{strokeDashoffset:1480},{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},2);
 tl.fromTo('#footer',{opacity:0},{opacity:1,duration:.35,ease:'none'},2.4);
 window.__timelines['scene-01']=tl;
 </script></template>
