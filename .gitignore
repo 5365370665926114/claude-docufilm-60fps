@@ -20,4 +20,8 @@ renders/
 
 # Generated image search previews (keep manifests/contact sheets, not temporary thumbnails)
 episodes/**/assets/search/**/previews/
-\n# Incremental render metadata and generated episode masters\n.docufilm/\n**/.docufilm/\nepisodes/**/final.mp4\n
+
+# Incremental render metadata and generated episode masters
+.docufilm/
+**/.docufilm/
+episodes/**/final.mp4
