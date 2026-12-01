@@ -63,10 +63,10 @@ Use narrative density, not a fixed cut timer. A scene should stay long enough to
 ## Render performance
 
 - First iteration: `--quality draft`, 1 worker.
-- Final: `--fps 60 --quality delivery`, 1 worker initially.
+- Final: `--fps 60 --quality high`, 1 worker initially.
 - Keep project folders and cache on SSD when possible.
 - Avoid 3D/particle-heavy scenes on older CPUs/GPUs; use SVG and CSS transforms.
-- If a chapter fails, rerender only that chapter.
+- If a chapter fails, rerun `scripts/render-pipeline.mjs`; it will reuse completed, valid chapters and retry the failed one.
 - Never interpolate source video without noting it; vector animations should be natively rendered at 60 FPS.
 
 ## Audio pass
