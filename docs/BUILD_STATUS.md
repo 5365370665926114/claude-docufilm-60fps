@@ -1,6 +1,4 @@
-# Build status
-
-## Created in this package
+# Build status\n\n## Cloud-first update — 2026-12-01\n\n- Added `scripts/render-pipeline.mjs`: deterministic per-chapter fingerprints, resumable status manifest, temporary output promotion, MP4 validation and optional master concatenation.\n- Added `.github/workflows/render-cloud.yml`: manual GitHub Actions render on an Ubuntu runner with Node.js, Docker and FFmpeg; results are uploaded as workflow artifacts.\n- Pinned the HyperFrames CLI to `0.10.4` and aligned quality presets with `draft`, `standard` and `high`.\n- Added `docs/CLOUD_RENDERING.md` and Node built-in tests for argument validation, chapter discovery and cache invalidation.\n\n## Checks performed for this update\n\n- `node --test scripts/tests/render-pipeline.test.mjs` — 5 tests passed.\n- `node --check scripts/render-pipeline.mjs` — syntax check performed.\n\n## Not performed in this update\n\n- A real HyperFrames render was not run from this editing environment.\n- The GitHub Actions workflow has not yet been executed in the repository account; the first run will verify the runner/Docker integration and produce the first actual render artifact.\n- No actual MP4 or human audio review is claimed.\n\n---\n\n Created in this package
 
 - Documentary style guide and reference manifest for the two user-supplied MP4s.
 - Contact sheets sampled across both references.
