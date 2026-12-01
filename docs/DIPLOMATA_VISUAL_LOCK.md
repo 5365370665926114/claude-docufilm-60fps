@@ -43,6 +43,10 @@ Quando o episódio pertence à linha editorial que usa o Diplomata, o personagem
 - Manter o personagem em uma camada própria, sem cobrir textos, mapas, rostos históricos ou evidências.
 - Para outros temas ou canais sem relação com o Diplomata, não inserir o personagem à força. A identidade visual pode ser aplicada sem ele.
 
+### Disponibilidade dos arquivos do personagem
+
+O ZIP original foi analisado para definir este guia, mas suas imagens binárias/poses transparentes ainda não estão versionadas neste repositório. Antes de uma produção que precise mostrar o Diplomata, disponibilize o ZIP original ao agente de produção ou coloque a pasta descompactada em `references/Diplomata_Guerra_Fria/04_personagem_referencia/`. Confirme que as poses existem antes de referenciá-las no HTML. Se os arquivos não estiverem acessíveis, não invente nem gere um substituto: construa o plano sem o personagem até que os assets originais sejam fornecidos.
+
 ## 5. Movimento
 
 - 60 FPS nativos para motion graphics; não simular 60 FPS duplicando quadros de 30 FPS.
