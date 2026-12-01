@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - "scripts/**"
+      - "config/**"
+      - "project-template/**"
+      - "docs/DIPLOMATA_VISUAL_LOCK.md"
+      - "docs/STYLE_GUIDE.md"
       - "package.json"
       - ".github/workflows/**"
   pull_request:
@@ -29,6 +33,7 @@ jobs:
         run: |
           node --check scripts/render-pipeline.mjs
           node --check scripts/assemble-episode.mjs
+          node --check scripts/validate-style-contract.mjs
       - name: Run renderer and assembler unit tests
         run: npm run test:render
       - name: Validate visual style contract
