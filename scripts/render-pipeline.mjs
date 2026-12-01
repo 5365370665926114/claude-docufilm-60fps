@@ -41,7 +41,7 @@ export function parseArgs(argv) {
   return o;
 }
 
-function resolveInsideRepo(input) {
+export function resolveInsideRepo(input) {
   const absolute = path.resolve(ROOT, input);
   const relative = path.relative(ROOT, absolute);
   if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) throw new Error(`Path must stay inside the repository: ${input}`);
