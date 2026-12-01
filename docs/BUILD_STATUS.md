@@ -1,0 +1,30 @@
+# Build status
+
+## Created in this package
+
+- Documentary style guide and reference manifest for the two user-supplied MP4s.
+- Contact sheets sampled across both references.
+- HyperFrames 1920×1080 / 60 FPS sample composition and deterministic GSAP timeline.
+- PowerShell bootstrap, chapter render, validation, concat and private GitHub publish scripts.
+- Image acquisition CLI for Wikimedia Commons, Library of Congress, Openverse and NASA Image and Video Library.
+- Candidate contact sheets, approval manifest workflow, rights sidecars, asset register, generated credits and 1080p image preparation.
+- Optional background cutout workflow documented via `rembg[cpu]` (not installed by default).
+- Unit tests for licence filtering and download approval gate.
+
+## Checks performed in this build
+
+- `python -m unittest discover -s scripts/tests -v` — 9 tests passed.
+- `python -m py_compile scripts/media_assets.py`.
+- `python scripts/media_assets.py --help`.
+
+## Not performed here
+
+- Live API calls from the downloader (provider endpoints may rate-limit; run them from the user's Windows computer).
+- HyperFrames render / 60 FPS visual validation (requires the user's Node/FFmpeg setup and dependency install).
+- GitHub remote repository creation/push. The connected GitHub actions can read/write files in existing repositories but do not expose a repository-creation operation in this session, and this container has no `gh` CLI login. `scripts/publish-to-github.ps1` creates the private remote on the user's PC after `gh auth login`.
+
+## Safety defaults
+
+- Repository publishing defaults to private because the source reference videos were supplied by the user.
+- Pexels is not a default image provider because its official API page currently reports new API-key issuance paused.
+- Unknown image rights and licences requiring extra obligations are not automatically approved.

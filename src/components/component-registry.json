@@ -1,0 +1,52 @@
+[
+  {
+    "name": "LineDraw",
+    "status": "planned",
+    "purpose": "Reveal SVG paths in sequence"
+  },
+  {
+    "name": "OutlineIcon",
+    "status": "planned",
+    "purpose": "Standardized line icons"
+  },
+  {
+    "name": "DotMap",
+    "status": "planned",
+    "purpose": "Render geographic point maps from real GeoJSON"
+  },
+  {
+    "name": "NodeDiagram",
+    "status": "planned",
+    "purpose": "Animated graph/network diagrams"
+  },
+  {
+    "name": "AnimatedCounter",
+    "status": "planned",
+    "purpose": "Count verified numeric values"
+  },
+  {
+    "name": "BarChart",
+    "status": "planned",
+    "purpose": "Reveal real data bars"
+  },
+  {
+    "name": "EvidenceCard",
+    "status": "planned",
+    "purpose": "Document/source/evidence card"
+  },
+  {
+    "name": "Timeline",
+    "status": "planned",
+    "purpose": "Chronology and milestones"
+  },
+  {
+    "name": "FocusCamera",
+    "status": "planned",
+    "purpose": "Deterministic pan/zoom"
+  },
+  {
+    "name": "ParticleField",
+    "status": "planned",
+    "purpose": "Seeded sparse particles"
+  }
+]

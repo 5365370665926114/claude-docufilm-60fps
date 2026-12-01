@@ -1,0 +1,23 @@
+{
+  "episode_id": "example-documentary",
+  "requests": [
+    {
+      "scene_id": "ch01-scene-004",
+      "query": "historical photograph electronic voting machine Brazil 2000",
+      "visual_role": "historical_photo",
+      "reason": "Use a genuine period image to establish what the narration describes; do not invent a photographic record.",
+      "preferred_sources": ["loc", "commons", "openverse"],
+      "max_results_per_source": 5,
+      "avoid": ["AI-generated image", "modern unrelated machine", "watermarked stock photo"]
+    },
+    {
+      "scene_id": "ch02-scene-002",
+      "query": "Brazil map outline geographic map public domain",
+      "visual_role": "map_reference",
+      "reason": "Find source geography; the final dot-map should be rebuilt from geographic data, not shown as a downloaded map screenshot.",
+      "preferred_sources": ["commons", "loc"],
+      "max_results_per_source": 4,
+      "avoid": ["political infographic with unknown data", "map with illegible labels"]
+    }
+  ]
+}

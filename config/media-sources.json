@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "default_providers": ["commons", "loc", "openverse", "nasa"],
+  "commercial_workflow": true,
+  "automatic_allowlist": ["CC0", "Public Domain Mark", "Public Domain", "CC BY"],
+  "automatic_blocklist": ["CC BY-NC", "CC BY-ND", "NonCommercial", "NoDerivatives"],
+  "manual_review_required": ["CC BY-SA", "NASA item with possible third-party material", "Library of Congress item without a clear rights statement", "unknown or missing licence"],
+  "providers": {
+    "openverse": {"url": "https://api.openverse.org/v1/images/", "api_key_required": false, "role": "Search openly licensed image providers; filter commercial-allowed results."},
+    "commons": {"url": "https://commons.wikimedia.org/w/api.php", "api_key_required": false, "role": "Search source pages with author and machine-readable licence metadata."},
+    "loc": {"url": "https://www.loc.gov/photos/", "api_key_required": false, "role": "Search Library of Congress historical photography and collection items."},
+    "nasa": {"url": "https://images-api.nasa.gov/search", "api_key_required": false, "role": "Search NASA Image and Video Library; inspect item credits and third-party rights."}
+  },
+  "important": [
+    "Openverse aggregates third-party works and cannot guarantee licence accuracy; inspect each original item page.",
+    "NASA imagery is generally not copyrighted in the United States, but third-party copyrighted materials can appear in NASA collections.",
+    "Library of Congress rights statements are item-specific. Downloading a file does not itself clear publication rights.",
+    "Keep original files, item URLs, creator, exact licence, access date and SHA-256 sidecars with every published project."
+  ]
+}

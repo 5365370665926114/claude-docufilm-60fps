@@ -1,0 +1,1 @@
+Create one folder per episode. Copy `project-template/` or create chapter projects under `episodes/<slug>/chapters/`. Keep scripts, storyboard, source register, audio manifest, renders and review notes together.

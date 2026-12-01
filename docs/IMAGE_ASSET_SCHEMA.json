@@ -1,0 +1,19 @@
+{
+  "asset_request": {
+    "scene_id": "stable-storyboard-scene-id",
+    "query": "precise search query with subject, period, location and object",
+    "visual_role": "historical_photo | documentary_photo | object_reference | document_scan | map_reference",
+    "reason": "why this real image improves this exact scene",
+    "preferred_sources": ["commons", "loc", "openverse", "nasa"],
+    "max_results_per_source": 5,
+    "avoid": ["AI generated", "watermarked", "wrong date", "unrelated image"]
+  },
+  "approval": {
+    "manifest": "path to candidate manifest",
+    "id": "exact provider-prefixed candidate ID",
+    "scene_id": "stable-storyboard-scene-id",
+    "approved": true,
+    "rights_reviewed_by_user": false,
+    "rights_note": "required only when candidate was marked review_required"
+  }
+}

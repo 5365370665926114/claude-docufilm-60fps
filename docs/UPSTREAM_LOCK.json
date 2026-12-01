@@ -1,0 +1,99 @@
+[
+  {
+    "name": "HyperFrames",
+    "repo": "https://github.com/heygen-com/hyperframes",
+    "role": "primary renderer",
+    "required": true,
+    "install": "npx skills add heygen-com/hyperframes",
+    "license": "Apache-2.0",
+    "pinning": "Use current stable CLI; record exact version in episode REVIEW.md."
+  },
+  {
+    "name": "Motion Graphics Skills",
+    "repo": "https://github.com/Barty-Bart/motion-graphics",
+    "role": "sound effects + motion B-roll",
+    "required": true,
+    "install": "npx skills add Barty-Bart/motion-graphics",
+    "license": "MIT code; CC0 bundled SFX; Mixkit runtime assets under separate terms"
+  },
+  {
+    "name": "FFmpeg",
+    "repo": "https://github.com/FFmpeg/FFmpeg",
+    "role": "encode/mux/concat/inspect",
+    "required": true,
+    "install": "Install FFmpeg + ffprobe and add to PATH",
+    "license": "FFmpeg project licensing depends on build configuration"
+  },
+  {
+    "name": "GSAP",
+    "repo": "https://github.com/greensock/GSAP",
+    "role": "animation timelines",
+    "required": true,
+    "install": "npm install gsap",
+    "license": "See current GreenSock licence; verify terms for usage and distribution."
+  },
+  {
+    "name": "D3",
+    "repo": "https://github.com/d3/d3",
+    "role": "charts and geo projections",
+    "required": false,
+    "install": "npm install d3",
+    "license": "ISC"
+  },
+  {
+    "name": "Lucide",
+    "repo": "https://github.com/lucide-icons/lucide",
+    "role": "outline icon set",
+    "required": false,
+    "install": "Use SVG source or add lucide package",
+    "license": "ISC"
+  },
+  {
+    "name": "Rough.js",
+    "repo": "https://github.com/rough-stuff/rough",
+    "role": "optional hand-drawn look",
+    "required": false,
+    "install": "npm install roughjs",
+    "license": "MIT"
+  },
+  {
+    "name": "ReelMimic",
+    "repo": "https://github.com/edenfunf/reelmimic",
+    "role": "reference breakdown",
+    "required": false,
+    "install": "Clone/use as separate reference analysis tool",
+    "license": "MIT"
+  },
+  {
+    "name": "Claude Video Starter",
+    "repo": "https://github.com/DIY-Smart-Code/claude-video-starter",
+    "role": "storyboard/art direction workflow",
+    "required": false,
+    "install": "Read docs; reuse workflow patterns",
+    "license": "MIT"
+  },
+  {
+    "name": "Explainroo",
+    "repo": "https://github.com/vincentsch/explainroo",
+    "role": "optional explainer/TTS alternative",
+    "required": false,
+    "install": "npx --yes explainroo doctor --fetch",
+    "license": "MIT"
+  },
+  {
+    "name": "LosslessCut",
+    "repo": "https://github.com/mifi/lossless-cut",
+    "role": "optional manual cutting",
+    "required": false,
+    "install": "Download desktop release",
+    "license": "GPL-3.0"
+  },
+  {
+    "name": "Audacity",
+    "repo": "https://github.com/audacity/audacity",
+    "role": "optional audio editor",
+    "required": false,
+    "install": "Download desktop release",
+    "license": "GPL-3.0"
+  }
+]

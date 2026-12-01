@@ -1,0 +1,55 @@
+{
+  "style_name": "dark-documentary-line-art",
+  "canvas": {
+    "background": "#03060D",
+    "surface": "#08111F",
+    "halo": "radial, subtle, local only"
+  },
+  "colors": {
+    "line": "#D4DEE9",
+    "muted": "#8190A3",
+    "blue": "#58A6FF",
+    "cyan": "#65D8F2",
+    "amber": "#F3BD55",
+    "green": "#40D99A",
+    "red": "#FF6474",
+    "white": "#F4F7FB"
+  },
+  "stroke_px_1080p": {
+    "primary": 2.2,
+    "secondary": 1.6
+  },
+  "typography": {
+    "primary": "Inter",
+    "data": "IBM Plex Mono",
+    "fallback": "Arial"
+  },
+  "motion": {
+    "fps": 60,
+    "line_draw_seconds": [
+      0.25,
+      1.0
+    ],
+    "icon_reveal_seconds": [
+      0.25,
+      0.45
+    ],
+    "camera_push_scale_percent": [
+      4,
+      10
+    ],
+    "camera_move_seconds": [
+      1,
+      3
+    ]
+  },
+  "avoid": [
+    "purple-primary",
+    "emoji",
+    "heavy-neon",
+    "constant-glitch",
+    "constant-shake",
+    "random-unseeded-particles",
+    "decorative-fabricated-data"
+  ]
+}

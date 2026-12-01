@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.venv/
+.sound-effects/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+renders/
+**/renders/
+**/.hyperframes/
+**/cache/
+**/sound-effects-cache/
+*.wav
+*.aiff
+*.flac
+# Keep the two user-supplied MP4 reference files in the private repo/package.
+
+# Generated image search previews (keep manifests/contact sheets, not temporary thumbnails)
+episodes/**/assets/search/**/previews/

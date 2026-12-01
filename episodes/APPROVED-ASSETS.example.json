@@ -1,0 +1,12 @@
+{
+  "approved": [
+    {
+      "manifest": "episodes/example-documentary/assets/search/ch01-scene-004/candidates.json",
+      "id": "commons:File:Example_image.jpg",
+      "scene_id": "ch01-scene-004",
+      "approved": true,
+      "rights_reviewed_by_user": false,
+      "rights_note": ""
+    }
+  ]
+}

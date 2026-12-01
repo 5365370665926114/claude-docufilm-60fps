@@ -1,0 +1,25 @@
+{
+  "style": "restrained-documentary",
+  "voice_priority": 1,
+  "sfx_priority": 2,
+  "music_priority": 3,
+  "default_music_style": [
+    "ambient documentary",
+    "minimal pulse",
+    "subtle tension drone",
+    "soft acoustic texture"
+  ],
+  "avoid": [
+    "phonk",
+    "aggressive EDM drops",
+    "constant whooshes",
+    "synthetic beep effects"
+  ],
+  "mix_target_lufs_i": -16,
+  "max_true_peak_dbtp": -4,
+  "music_ducking_under_voice_db": [
+    8,
+    12
+  ],
+  "human_listening_required": true
+}

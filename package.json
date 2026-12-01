@@ -1,0 +1,17 @@
+{
+  "name": "claude-docufilm-60fps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Long-form documentary motion graphics starter for HyperFrames at 1920x1080 60fps",
+  "scripts": {
+    "check": "npx hyperframes lint && npx hyperframes check --json",
+    "render:pilot": "npx hyperframes render --fps 60 --quality draft --workers 1 --output renders/pilot-60fps.mp4",
+    "render:final": "npx hyperframes render --fps 60 --quality delivery --workers 1 --output renders/final-60fps.mp4"
+  },
+  "dependencies": {
+    "d3": "latest",
+    "gsap": "latest",
+    "roughjs": "latest"
+  }
+}

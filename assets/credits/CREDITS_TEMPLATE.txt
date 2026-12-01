@@ -1,0 +1,11 @@
+SOUND EFFECTS
+- [title] — [creator] — [source URL] — [licence] — [attribution line]
+
+MUSIC
+- [track] — [artist] — [source URL] — [licence] — [date checked] — [use-case confirmation]
+
+VISUAL ASSETS / ARCHIVE
+- [asset title] — [creator/institution] — [item URL] — [licence/rights statement] — [attribution]
+
+MAPS / DATA
+- [dataset] — [publisher] — [version] — [source URL] — [licence]

@@ -1,0 +1,46 @@
+{
+  "package_name": "claude-docufilm-60fps",
+  "created_utc_date": "2026-12-01",
+  "target": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "container": "mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "references": [
+    {
+      "id": "reference-01-videoplayback-1",
+      "path": "references/source-videos/reference-01-videoplayback-1.mp4",
+      "file_size_bytes": 48232553,
+      "sha256": "32656e80f95009601dc2edbb2563796aa40d401cfbc11049627a674f3e545d1e",
+      "observed_media": {
+        "resolution": "640x360",
+        "video_fps": 30,
+        "video_codec": "H.264",
+        "audio_codec": "AAC",
+        "audio_sample_rate_hz": 44100,
+        "audio_channels": 2,
+        "duration_seconds": 1300.178141
+      },
+      "rights_note": "User-supplied reference material. Keep this repository private unless you have redistribution rights."
+    },
+    {
+      "id": "reference-02-videoplayback",
+      "path": "references/source-videos/reference-02-videoplayback.mp4",
+      "file_size_bytes": 45543658,
+      "sha256": "ff73cb5c3adc5741b8e1d34f71ffb071d33e84d8023acea74d87390d6d520f81",
+      "observed_media": {
+        "resolution": "640x360",
+        "video_fps": 30,
+        "video_codec": "H.264",
+        "audio_codec": "AAC",
+        "audio_sample_rate_hz": 44100,
+        "audio_channels": 2,
+        "duration_seconds": 1455.728617
+      },
+      "rights_note": "User-supplied reference material. Keep this repository private unless you have redistribution rights."
+    }
+  ]
+}
