@@ -1,4 +1,26 @@
-# Build status\n\n## Cloud-first update — 2026-12-01\n\n- Added `scripts/render-pipeline.mjs`: deterministic per-chapter fingerprints, resumable status manifest, temporary output promotion, MP4 validation and optional master concatenation.\n- Added `.github/workflows/render-cloud.yml`: manual GitHub Actions render on an Ubuntu runner with Node.js, Docker and FFmpeg; results are uploaded as workflow artifacts.\n- Pinned the HyperFrames CLI to `0.10.4` and aligned quality presets with `draft`, `standard` and `high`.\n- Added `docs/CLOUD_RENDERING.md` and Node built-in tests for argument validation, chapter discovery and cache invalidation.\n\n## Checks performed for this update\n\n- `node --test scripts/tests/render-pipeline.test.mjs` — 5 tests passed.\n- `node --check scripts/render-pipeline.mjs` — syntax check performed.\n\n## Not performed in this update\n\n- A real HyperFrames render was not run from this editing environment.\n- The GitHub Actions workflow has not yet been executed in the repository account; the first run will verify the runner/Docker integration and produce the first actual render artifact.\n- No actual MP4 or human audio review is claimed.\n\n---\n\n Created in this package
+# Build status
+
+## Cloud-first update — 2026-12-01
+
+- Added `scripts/render-pipeline.mjs`: deterministic per-chapter fingerprints, resumable status manifest, temporary output promotion, MP4 validation and optional master concatenation.
+- Added `.github/workflows/render-cloud.yml`: manual GitHub Actions render on an Ubuntu runner with Node.js, Docker and FFmpeg; results are uploaded as workflow artifacts.
+- Pinned the HyperFrames CLI to `0.10.4` and aligned quality presets with `draft`, `standard` and `high`.
+- Added `docs/CLOUD_RENDERING.md` and Node built-in tests for argument validation, chapter discovery and cache invalidation.
+
+## Checks performed for this update
+
+- `node --test scripts/tests/render-pipeline.test.mjs` — 5 tests passed.
+- `node --check scripts/render-pipeline.mjs` — syntax check performed.
+
+## Not performed in this update
+
+- A real HyperFrames render was not run from this editing environment.
+- The GitHub Actions workflow has not yet been executed in the repository account; the first run will verify the runner/Docker integration and produce the first actual render artifact.
+- No actual MP4 or human audio review is claimed.
+
+---
+
+ Created in this package
 
 - Documentary style guide and reference manifest for the two user-supplied MP4s.
 - Contact sheets sampled across both references.
@@ -18,8 +40,8 @@
 ## Not performed here
 
 - Live API calls from the downloader (provider endpoints may rate-limit; run them from the user's Windows computer).
-- HyperFrames render / 60 FPS visual validation (requires the user's Node/FFmpeg setup and dependency install).
-- GitHub remote repository creation/push. The connected GitHub actions can read/write files in existing repositories but do not expose a repository-creation operation in this session, and this container has no `gh` CLI login. `scripts/publish-to-github.ps1` creates the private remote on the user's PC after `gh auth login`.
+- A full HyperFrames render has not yet been completed in this editing environment.
+- Cloud rendering is now wired through GitHub Actions; the workflow's first run is still required to verify the hosted runner and Docker integration.
 
 ## Safety defaults
 
