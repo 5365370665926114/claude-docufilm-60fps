@@ -63,10 +63,10 @@ Use narrative density, not a fixed cut timer. A scene should stay long enough to
 ## Render performance
 
 - First iteration: `--quality draft`, 1 worker.
-- Final: `--fps 60 --quality high`, 1 worker initially.
+- Final individual: `--fps 60 --quality high`, 1 worker initially. Daily three-video batch: 2 workers on each independent 4-vCPU runner.
 - Keep project folders and cache on SSD when possible.
 - Avoid 3D/particle-heavy scenes on older CPUs/GPUs; use SVG and CSS transforms.
-- If a chapter fails, rerun `scripts/render-pipeline.mjs`; it will reuse completed, valid chapters and retry the failed one.
+- If a chapter fails, rerun the batch workflow; successful chapters are cached independently. The assembly stage uses `scripts/assemble-episode.mjs` and does not re-render chapters.
 - Never interpolate source video without noting it; vector animations should be natively rendered at 60 FPS.
 
 ## Audio pass
