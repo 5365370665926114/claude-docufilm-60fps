@@ -1,46 +1,38 @@
 # Build status
 
-## Current cloud-first pipeline
+## Visual identity
 
-- scripts/render-pipeline.mjs renders each episode chapter independently and sequentially.
-- SHA-256 fingerprints include chapter source, shared episode assets, global configuration, package manifests and render settings.
-- Completed chapters are reused only when the fingerprint matches and ffprobe validates the cached MP4.
-- Failed chapters are marked in .docufilm/render-cache.json and can be retried without rerendering successful chapters.
-- Render output is written to a temporary file and promoted only after validation.
-- A single-chapter episode is copied to final.mp4 without re-encoding. Multi-chapter episodes use stream-copy concatenation when possible, with a normalized FFmpeg fallback.
-- .github/workflows/render-cloud.yml runs one episode on a hosted Ubuntu runner in Docker mode. .github/workflows/render-daily-batch.yml distributes up to 18 chapters across independent runners.
-- .github/workflows/test-render-pipeline.yml checks renderer/assembler syntax, unit tests and JSON configuration on changes to scripts or workflows.
-- HyperFrames CLI is pinned to 0.10.4, with draft, standard and high quality presets.
+- The primary visual authority is docs/DIPLOMATA_VISUAL_LOCK.md, based on the supplied Diplomata_Guerra_Fria ZIP: four storyboard sheets, 40 reference frames, scene descriptions, original character poses and demonstration source code.
+- config/visual-style.json and docs/STYLE_GUIDE.md use the extracted navy/cyan/blue/white/yellow/red palette and grid.
+- project-template now demonstrates the new visual language rather than the previous muted academic card layout.
+- The visual reference package is not a factual source. Its approximate Cold War values and narration must be independently verified before reuse.
 
-## Three-video batch pipeline
+## Reusable motion components
 
-- Added .github/workflows/render-daily-batch.yml: validates three episode folders and builds a matrix of up to 18 chapter jobs (up to six per episode).
-- Chapter jobs run independently on hosted runners with two HyperFrames workers, native mode (without Docker), per-chapter cache restore/save and three-day MP4 artifacts.
-- Added scripts/assemble-episode.mjs to download/validate completed chapter renders and assemble one final.mp4 per episode; it copies single-chapter masters or uses FFmpeg stream-copy with a normalized fallback.
-- Added DAILY_BATCH_PROMPT.md and docs/DAILY_THROUGHPUT.md for preparing three episodes concurrently and launching the batch.
-- Added assembler tests and expanded CI path filters to cover all scripts and workflows.
+- `src/components/diplomata-motion.js` provides deterministic `lineDraw`, `reveal`, `animateCounter`, `focusCamera`, `seededPoints` and `nodeDiagram` helpers. The component registry distinguishes implemented helpers from planned components.
+- Unit tests cover timing, fixed seeds, explicit GSAP states and argument validation.
+
+## Production and rendering
+
+- scripts/render-pipeline.mjs renders each chapter independently, reuses valid unchanged chapters and resumes after failures.
+- Cache fingerprints include chapter source, shared episode assets, global configuration, package manifests and render settings.
+- Completed output is written to a temporary file and promoted only after ffprobe validates H.264, 1920×1080, 60 FPS and yuv420p.
+- Browser-based visual QC is enabled by default: HyperFrames check must run (browserSkipped=false), and snapshot --review must create beat, seam and phone contact sheets.
+- Review reports are saved to .docufilm/visual-review/<chapter>/ and included in cloud render artifacts.
+- .github/workflows/render-cloud.yml runs one episode; .github/workflows/render-daily-batch.yml distributes up to 18 independent chapter jobs.
+- HyperFrames CLI is pinned to 0.10.4. Node runner target is 22.19.0.
 
 ## Validation status
 
-- GitHub Actions CI passed on main commit 0f2bd73376de06705deb49e78d1f4e93ec25eb02.
-- CI ran actionlint 1.7.12 against all workflow files, Node syntax checks for both render scripts, renderer/assembler unit tests and JSON configuration validation.
-- The daily batch workflow has passed static workflow validation, but has not yet been launched with three real episode folders.
-- A full HyperFrames render has not been run from this editing environment.
-- No real 30-minute output, end-to-end two-hour batch benchmark or human audio review is claimed.
+- Automated tests and workflow lint must pass on the current commit before merge.
+- The template and visual style contract can be statically checked in CI.
+- A CI pass does not prove that a full-length chapter renders or that its MP4 is visually perfect.
+- No full 30-minute render, complete final-video watch-through or human approval is claimed until a real episode is rendered and reviewed.
 
-## Existing project capabilities
+## Remaining production gates
 
-- Documentary style guide and reference manifest/contact sheets.
-- HyperFrames 1920x1080 / 60 FPS sample composition and deterministic GSAP timeline.
-- PowerShell bootstrap, render, validation and chapter concatenation helpers for compatible Windows environments.
-- Image acquisition CLI for Wikimedia Commons, Library of Congress, Openverse and NASA Image and Video Library.
-- Candidate contact sheets, approval manifest workflow, rights sidecars, asset register, generated credits and 1080p image preparation.
-- Optional background cutout workflow documented via rembg[cpu] (not installed by default).
-- Existing Python unit tests for licence filtering and the download approval gate.
-
-## Known limitations
-
-- GitHub-hosted runners are CPU-based and do not guarantee a fixed render time. This moves rendering out of the AI agent sandbox; it is not a dedicated GPU render farm.
-- The runner can render only assets and source files committed to the selected branch.
-- Narration generation, paid media acquisition and human listening remain separate tasks.
-- Rendered MP4s are delivered as workflow artifacts, not committed to Git history. The daily batch uses three-day artifact retention.
+- A real script and its sourced fact-check/storyboard must exist in the selected episode folder.
+- All required media and narration must be available locally to the runner.
+- HyperFrames browser checks must pass for every chapter.
+- The team must inspect review-beats.jpg, review-phone.jpg and all seam sheets, then review the final MP4 and listen to the audio.
+- The 2-hour three-video throughput remains an unbenchmarked target, not a guarantee.

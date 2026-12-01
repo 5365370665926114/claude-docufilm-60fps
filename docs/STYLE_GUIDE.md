@@ -1,73 +1,32 @@
-# Style guide — dark documentary line-art
+# Guia visual — Diplomata cinematográfico
 
-## Canvas
+A referência primária é docs/DIPLOMATA_VISUAL_LOCK.md. Em caso de conflito com guias antigos, prevalecem o visual lock e config/visual-style.json.
 
-- 16:9, 1920×1080, 60 fps.
-- Background: `#03060D` (near-black navy); alternate surface `#080F1B`.
-- Use a soft radial halo only behind the active cluster; no broad blue gradient covering the entire frame.
+## Canvas e paleta
 
-## Palette
+- 1920×1080, 16:9, 60 FPS.
+- Fundo #040916 com grade ancorada de 60 px, baixa opacidade e halo azul local.
+- Ciano #46E1FF; azul #468CFF; branco #EEF4FF; amarelo #FFCE40; vermelho #FF4854; secundários #6E87AA e #1C3054.
+- Inter em títulos, etiquetas e dados. Tipos grandes e curtos; no máximo duas famílias.
 
-| Token | Hex | Usage |
-|---|---|---|
-| `bg` | `#03060D` | base canvas |
-| `surface` | `#08111F` | quiet cards/panels |
-| `line` | `#D4DEE9` | main outline |
-| `muted` | `#8190A3` | secondary outline/labels |
-| `blue` | `#58A6FF` | data, active route, main highlight |
-| `cyan` | `#65D8F2` | secondary data emphasis |
-| `amber` | `#F3BD55` | attention, questions, chronology |
-| `green` | `#40D99A` | verified/healthy/secure state |
-| `red` | `#FF6474` | error/risk/negative state |
-| `white` | `#F4F7FB` | main text |
+## Gramática de composição
 
-## Stroke and glow
+A etiqueta ciano no alto, o número hero amarelo, o título branco e a frase curta formam uma opção recorrente — não um template rígido. À direita ou no centro, escolher um mapa, alvo, retrato autorizado, gráfico, cronologia, diagrama ou objeto que responda ao que está sendo narrado.
 
-- Primary stroke: 2.0–2.5 px at 1920×1080; secondary: 1.4–1.8 px.
-- Round caps and joins on most technical drawings.
-- Use `filter: drop-shadow(...)` or a restrained SVG glow only on the active focal line. Avoid thick neon tubes.
-- Dots: consistent radius and spacing; do not make noisy random star fields.
-- Card borders are thin and low-opacity; use no more than one strong glow cluster per scene.
+Não usar três cards como composição padrão. Não criar slides de apresentação. Cada cena tem uma afirmação visual, um ponto focal e espaço negativo. Misturar layouts de acordo com o conteúdo.
 
-## Typography
+## Luz e desenho
 
-- Inter: narration-support labels and headings.
-- IBM Plex Mono or Space Mono: numbers, dates, data labels, codes and IDs.
-- Keep labels concise. Use clear hierarchy, not giant headline text everywhere.
-- At 360 px phone preview, every meaningful line must still be readable.
+Grid fino; halos locais; contornos claros; vermelho reservado para tensão; amarelo para foco; ciano/azul para dados e conexões. Brilho sutil, sem transformar todos os elementos em tubos neon. Poeira fixa ou seeded; nenhum aleatório não determinístico.
 
-## Documentary photos and cutouts
+## Personagem
 
-- Photographs are occasional evidence anchors, not the base layer of every scene.
-- Prefer a real source image for a named person, real place, historical building, device, machine, newspaper or document. Keep the source page and rights metadata beside the file.
-- A cutout may sit above the dark canvas with a very restrained edge light; a document/building image may sit inside a thin technical frame. Avoid loud borders and sticker-like shadows.
-- If background removal is needed, use the optional local `rembg[cpu]` workflow and retain the untouched original. Never remove context that is important evidence.
-- Do not use a modern generic stock photo to imply a historical scene. Mark illustrative reconstructions clearly.
+Apenas poses originais fornecidas, sem redesenho facial, lip-sync, deformação ou geração de novos ângulos. Movimento uniforme, escala e parallax moderados. O personagem é opcional em temas que não pertencem à linha editorial do Diplomata.
 
-## Motion grammar
+## Animação
 
-- Line draw: 0.25–1.0 s according to path length.
-- Icon reveal: opacity + short scale, 0.25–0.45 s, ease-out.
-- Data count: only use a count-up when the value is real and the narration gives a countable quantity.
-- Bar/line chart: reveal in the same order as the narration; never animate fabricated values.
-- Camera push: 4–10% scale over 1–3 s; ease smoothly, no jarring zoom.
-- Connectors: draw from source node to destination; keep the causal direction obvious.
-- Use match cuts/morphs to connect related ideas; avoid transitions purely for decoration.
-- Render vector elements at 60 FPS. Do not fake frame rate by duplicating 30 FPS source frames.
+Entradas 18–24 frames, stagger 6–10 frames, camera drift 2–4%, parallax de fundo 0,3×, gráfico 1× e personagem 1,3×. Use desenho de linhas, preenchimento gradual de mapas, contadores verificados, timelines e match cuts narrativos. Movimento deve comunicar, não preencher tempo.
 
-## Layout rules
+## QA visual
 
-- One main visual claim per shot.
-- Keep the focal cluster in the center 70% of the frame; labels inside title-safe areas.
-- Leave negative space. Secondary context may sit at the sides but must not compete with the main diagram.
-- Avoid full-screen walls of text; use narration for full context, screen for visual anchors.
-- Numbers are aligned and formatted consistently; use monospaced digits where possible.
-
-## No-go list
-
-- No purple as a primary color.
-- No cartoon emojis or random stock stickers.
-- No overdone glitch, chromatic aberration or cyberpunk neon.
-- No constant particles or constant camera shake.
-- No same whoosh sound on every cut.
-- No text clipping, microtext, random data, decorative charts with made-up values.
+Sempre gerar e revisar review-beats.jpg, review-seam-*.jpg e review-phone.jpg. Rodar check com browser, frame-check, safe-zone standard e amostragem de transições. Corrigir warnings de legibilidade e todos os erros de layout/runtime. Ver o MP4 completo antes da publicação. Verifique docs/DIPLOMATA_VISUAL_LOCK.md para proibições e critérios completos.

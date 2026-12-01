@@ -13,7 +13,8 @@
     "render:pilot": "node scripts/render-pipeline.mjs --project project-template --quality draft --workers 1",
     "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",
     "render:episode": "node scripts/render-pipeline.mjs --episode",
-    "assemble:episode": "node scripts/assemble-episode.mjs --episode"
+    "assemble:episode": "node scripts/assemble-episode.mjs --episode",
+    "check:style": "node scripts/validate-style-contract.mjs"
   },
   "dependencies": {
     "d3": "latest",

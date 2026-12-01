@@ -12,11 +12,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HF_VERSION = "0.10.4";
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const EXCLUDED = new Set([".git", "node_modules", ".hyperframes", ".docufilm", "renders", "cache", "dist", "coverage"]);
 
 export function parseArgs(argv) {
-  const o = { episode: null, project: null, quality: "standard", workers: 1, force: false, docker: false, check: true, concat: true };
+  const o = { episode: null, project: null, quality: "standard", workers: 1, force: false, docker: false, check: true, concat: true, visualReview: true };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => {
@@ -30,6 +30,7 @@ export function parseArgs(argv) {
     else if (flag === "--force") o.force = true;
     else if (flag === "--docker") o.docker = true;
     else if (flag === "--skip-check") o.check = false;
+    else if (flag === "--skip-visual-review") o.visualReview = false;
     else if (flag === "--no-concat") o.concat = false;
     else if (flag === "--help") o.help = true;
     else throw new Error(`Unknown option: ${flag}`);
@@ -120,13 +121,70 @@ function run(command, args, cwd, capture = false) {
   });
 }
 
-async function hyperframes(args) {
+async function hyperframes(args, capture = false) {
   const local = path.join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "hyperframes.cmd" : "hyperframes");
   if (await exists(local)) {
-    if (process.platform === "win32") return run("cmd.exe", ["/d", "/s", "/c", `"${local} ${args.map(x => `"${String(x).replaceAll('"', '\\"')}"`).join(" ")}"`], ROOT);
-    return run(local, args, ROOT);
+    if (process.platform === "win32") return run("cmd.exe", ["/d", "/s", "/c", `"${local} ${args.map(x => `"${String(x).replaceAll('"', '\\"')}"`).join(" ")}"`], ROOT, capture);
+    return run(local, args, ROOT, capture);
   }
-  return run(process.platform === "win32" ? "npx.cmd" : "npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], ROOT);
+  return run(process.platform === "win32" ? "npx.cmd" : "npx", ["--yes", `hyperframes@${HF_VERSION}`, ...args], ROOT, capture);
+}
+
+function parseJsonOutput(stdout, label) {
+  try { return JSON.parse(stdout.trim()); }
+  catch (error) { throw new Error(`${label} did not return valid JSON: ${error.message}. Output: ${stdout.slice(0, 1200)}`); }
+}
+
+function safeSegment(value) {
+  return String(value).replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "chapter";
+}
+
+async function writeJson(file, value) {
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const temp = `${file}.${process.pid}.tmp`;
+  await fs.writeFile(temp, JSON.stringify(value, null, 2) + "\n");
+  await fs.rename(temp, file);
+}
+
+export async function runVisualReview(project, episode, key, opts = { check: true, visualReview: true }) {
+  const chapterName = key === "." ? "root" : safeSegment(path.basename(project));
+  const reviewDir = path.join(episode, ".docufilm", "visual-review", chapterName);
+  await fs.mkdir(reviewDir, { recursive: true });
+
+  if (opts.check) {
+    console.log(`[QC] Browser check: ${key}`);
+    const checkResult = await hyperframes([
+      "check", project, "--json", "--snapshots", "--at-transitions",
+      "--frame-check", "--safe-zone", "standard"
+    ], true);
+    const report = parseJsonOutput(checkResult.stdout, "HyperFrames check");
+    await writeJson(path.join(reviewDir, "check-report.json"), report);
+    if (report.ok !== true) throw new Error(`HyperFrames check failed for ${key}; inspect ${path.join(reviewDir, "check-report.json")}`);
+    if (report.browserSkipped !== false) throw new Error(`Browser audit did not run for ${key}; layout, motion and contrast are not approved.`);
+  }
+
+  if (opts.visualReview) {
+    console.log(`[QC] Review contact sheets: ${key}`);
+    const previous = await fs.readdir(reviewDir);
+    for (const name of previous) {
+      if (/^review-.*\.(jpg|jpeg|png)$/i.test(name) || name === "snapshot-report.json") {
+        await fs.rm(path.join(reviewDir, name), { force: true });
+      }
+    }
+    const snapshotResult = await hyperframes([
+      "snapshot", project, "--review", "--json", "--output", reviewDir
+    ], true);
+    const snapshotReport = parseJsonOutput(snapshotResult.stdout, "HyperFrames snapshot --review");
+    await writeJson(path.join(reviewDir, "snapshot-report.json"), snapshotReport);
+    if (snapshotReport.ok === false) throw new Error(`HyperFrames snapshot review failed for ${key}`);
+    for (const required of ["review-beats.jpg", "review-phone.jpg"]) {
+      if (!(await exists(path.join(reviewDir, required)))) throw new Error(`Missing visual review sheet: ${path.join(reviewDir, required)}`);
+    }
+    const names = await fs.readdir(reviewDir);
+    const seams = names.filter(name => /^review-seam-.*\.jpg$/i.test(name)).length;
+    console.log(`[QC OK] ${key}: beats + phone + ${seams} seam sheet(s)`);
+  }
+  return reviewDir;
 }
 
 export async function validateMp4(file) {
@@ -167,7 +225,8 @@ async function renderOne(project, episode, state, opts) {
   if (!opts.force && previous?.status === "completed" && previous.fingerprint === digest && await exists(output)) {
     try {
       const valid = await validateMp4(output);
-      console.log(`[CACHE] ${key}: unchanged, reusing existing MP4`);
+      if (opts.check || opts.visualReview) await runVisualReview(project, episode, key, opts);
+      console.log(`[CACHE] ${key}: unchanged, valid MP4 reused`);
       return { key, digest, output, valid, skipped: true };
     } catch (e) { console.warn(`[CACHE] ${key}: invalid cached output; rerendering: ${e.message}`); }
   }
@@ -178,14 +237,15 @@ async function renderOne(project, episode, state, opts) {
   await saveState(state.file, state);
   console.log(`[RENDER] ${key} | ${opts.quality} | ${opts.workers} worker(s)${opts.docker ? " | Docker" : ""}`);
   try {
-    if (opts.check) await hyperframes(["check", project, "--json", "--snapshots"]);
+    // Fail fast on layout, runtime, contrast and transition problems before the expensive render.
+    if (opts.check || opts.visualReview) await runVisualReview(project, episode, key, opts);
     const args = ["render", project, "--fps", "60", "--quality", opts.quality, "--workers", String(opts.workers), "--output", temp];
     if (opts.docker) args.push("--docker");
     await hyperframes(args);
     const valid = await validateMp4(temp);
     await fs.rm(output, { force: true });
     await fs.rename(temp, output);
-    state.chapters[key] = { status: "completed", fingerprint: digest, completedAt: new Date().toISOString(), output: path.relative(episode, output), ...valid, quality: opts.quality, workers: opts.workers, docker: opts.docker };
+    state.chapters[key] = { status: "completed", fingerprint: digest, completedAt: new Date().toISOString(), output: path.relative(episode, output), ...valid, quality: opts.quality, workers: opts.workers, docker: opts.docker, visualReview: opts.visualReview ? "generated" : "skipped" };
     await saveState(state.file, state);
     console.log(`[OK] ${key} | ${(valid.duration / 60).toFixed(2)} min | ${(valid.bytes / 1048576).toFixed(1)} MB`);
     return { key, digest, output, valid, skipped: false };
@@ -257,7 +317,7 @@ async function concat(results, episode, state) {
 }
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
-  if (opts.help) { console.log("Usage: node scripts/render-pipeline.mjs --episode episodes/<slug> [--quality draft|standard|high] [--workers 1] [--docker] [--force]"); return 0; }
+  if (opts.help) { console.log("Usage: node scripts/render-pipeline.mjs --episode episodes/<slug> [--quality draft|standard|high] [--workers 1] [--docker] [--force] [--skip-visual-review]"); return 0; }
   const [major, minor] = process.versions.node.split(".").map(Number);
   if (major < 22 || (major === 22 && minor < 19)) throw new Error(`Node.js >=22.19.0 required; found ${process.version}`);
   const input = resolveInsideRepo(opts.episode || opts.project);

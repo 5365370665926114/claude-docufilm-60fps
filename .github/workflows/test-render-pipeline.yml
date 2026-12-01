@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - "scripts/**"
+      - "config/**"
+      - "project-template/**"
+      - "docs/DIPLOMATA_VISUAL_LOCK.md"
+      - "docs/STYLE_GUIDE.md"
       - "package.json"
       - ".github/workflows/**"
   pull_request:
@@ -29,9 +33,15 @@ jobs:
         run: |
           node --check scripts/render-pipeline.mjs
           node --check scripts/assemble-episode.mjs
+          node --check scripts/validate-style-contract.mjs
+          node --check src/components/diplomata-motion.js
       - name: Run renderer and assembler unit tests
         run: npm run test:render
+      - name: Validate visual style contract
+        run: node scripts/validate-style-contract.mjs
       - name: Validate JSON configuration
         run: |
           node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('config/video-defaults.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('config/visual-style.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('src/components/component-registry.json','utf8'))"

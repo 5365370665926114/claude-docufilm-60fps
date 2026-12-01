@@ -1,8 +1,9 @@
 [
   {
     "name": "LineDraw",
-    "status": "planned",
-    "purpose": "Reveal SVG paths in sequence"
+    "status": "implemented",
+    "module": "diplomata-motion.js",
+    "purpose": "Reveal SVG paths using measured geometry"
   },
   {
     "name": "OutlineIcon",
@@ -16,13 +17,15 @@
   },
   {
     "name": "NodeDiagram",
-    "status": "planned",
-    "purpose": "Animated graph/network diagrams"
+    "status": "implemented",
+    "module": "diplomata-motion.js",
+    "purpose": "Animate supplied node elements and connector paths"
   },
   {
     "name": "AnimatedCounter",
-    "status": "planned",
-    "purpose": "Count verified numeric values"
+    "status": "implemented",
+    "module": "diplomata-motion.js",
+    "purpose": "Animate sourced numeric values with deterministic formatting"
   },
   {
     "name": "BarChart",
@@ -41,12 +44,14 @@
   },
   {
     "name": "FocusCamera",
-    "status": "planned",
-    "purpose": "Deterministic pan/zoom"
+    "status": "implemented",
+    "module": "diplomata-motion.js",
+    "purpose": "Deterministic camera scale and translation"
   },
   {
     "name": "ParticleField",
-    "status": "planned",
-    "purpose": "Seeded sparse particles"
+    "status": "implemented",
+    "module": "diplomata-motion.js",
+    "purpose": "Generate deterministic seeded point positions"
   }
 ]

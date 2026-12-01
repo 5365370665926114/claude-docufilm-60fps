@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { parseArgs, discoverProjects, fingerprint, resolveInsideRepo, ROOT } from "../render-pipeline.mjs";
 
-test("parses a cloud episode render with safe defaults", () => {
+test("parses a cloud episode render with safe defaults and visual review enabled", () => {
   const args = parseArgs(["--episode", "episodes/demo", "--docker"]);
   assert.equal(args.episode, "episodes/demo");
   assert.equal(args.quality, "standard");
@@ -13,6 +13,12 @@ test("parses a cloud episode render with safe defaults", () => {
   assert.equal(args.docker, true);
   assert.equal(args.check, true);
   assert.equal(args.concat, true);
+  assert.equal(args.visualReview, true);
+});
+
+test("visual review can be skipped only with an explicit flag", () => {
+  const args = parseArgs(["--project", "project-template", "--skip-visual-review"]);
+  assert.equal(args.visualReview, false);
 });
 
 test("rejects conflicting options and unsupported values", () => {

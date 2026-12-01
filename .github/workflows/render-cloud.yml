@@ -101,6 +101,8 @@ jobs:
           path: |
             ${{ inputs.episode_path }}/renders/
             ${{ inputs.episode_path }}/final.mp4
+            ${{ inputs.episode_path }}/.docufilm/visual-review/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
 

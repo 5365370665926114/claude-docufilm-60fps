@@ -1,8 +1,8 @@
 # Claude DocuFilm 60 FPS
 
-**Kit cloud-first para produzir documentários explicativos em motion graphics com agentes de IA e renderização em nuvem — 1920×1080, 60 FPS.**
+**Kit cloud-first para documentários cinematográficos com a identidade visual Diplomata — 1920×1080, 60 FPS, auditoria visual por capítulo e renderização em nuvem.**
 
-Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização local opcional e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
+Este repositório reúne a direção de arte do pacote Diplomata_Guerra_Fria enviado, complementada pela análise dos dois vídeos anteriores, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização local opcional e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
 
 > **Comece por `CLAUDE.md`.** Use Claude Web ou outro agente conectado ao repositório para preparar o episódio. A renderização pesada deve rodar separadamente pelo GitHub Actions, não depender da sandbox do agente.
 
@@ -10,10 +10,11 @@ Este repositório reúne a direção de arte extraída dos dois vídeos de refer
 
 - Contact sheets e manifesto das duas referências visuais; os MP4s originais devem ser disponibilizados ao agente no workspace do episódio, sem publicar cópias sem direitos.
 - Dez contact sheets (cinco por referência) em `references/contact-sheets/` para inspeção rápida.
-- `docs/REFERENCE_ANALYSIS.md`: propriedades técnicas observadas e análise visual.
-- `docs/STYLE_GUIDE.md` e `config/visual-style.json`: regras para manter a aparência consistente.
+- `docs/DIPLOMATA_VISUAL_LOCK.md`: autoridade visual primária extraída do ZIP enviado; paleta, personagem, composição, movimento e QA.\n- `docs/REFERENCE_ANALYSIS.md`: análise das 40 cenas de referência e separação entre design e fatos.
+- `docs/STYLE_GUIDE.md` e `config/visual-style.json`: tokens visuais oficiais, validados em CI.\n- `scripts/validate-style-contract.mjs`: impede divergência entre paleta, canvas, template e configuração.
 - `CLAUDE.md` e skills locais em `.claude/skills/` para orientar análise, produção, cenas, áudio e revisão.
-- `project-template/`: composição HyperFrames de demonstração com cena de diagrama animado.
+- `src/components/diplomata-motion.js`: helpers GSAP determinísticos para linhas, contadores, diagramas, câmera e partículas com seed.
+- `project-template/`: composição HyperFrames de demonstração alinhada ao Diplomata: grade navy, ciano, hero number amarelo, headline branca e alvo vermelho.
 - Sistema de busca/download de imagens documentais (`scripts/media_assets.py`) com Wikimedia Commons, Library of Congress, Openverse e NASA; cria contact sheets, exige aprovação, salva sidecars de direitos e gera créditos.
 - Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação no GitHub.
 - `package.json` com HyperFrames 0.10.4, GSAP, D3 e Rough.js.
@@ -24,7 +25,7 @@ Este repositório reúne a direção de arte extraída dos dois vídeos de refer
 1. Peça ao agente de IA para criar o episódio em `episodes/<slug>/`, com capítulos HyperFrames independentes.
 2. Envie os arquivos do episódio para uma branch do repositório. Não envie MP4s renderizados.
 3. No GitHub, abra **Actions → Cloud render → Run workflow**, selecione a branch e informe a pasta do episódio (por exemplo `episodes/comunismo-5-minutos`).
-4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações e publica os MP4s como artifact para download.
+4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações, roda HyperFrames check com browser e gera folhas review-beats, review-phone e review-seam como artifacts para revisão.
 
 Detalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.
 
@@ -119,4 +120,5 @@ O kit não redistribui música nem arquivos do Mixkit/Pixabay. A skill de SFX up
 
 - O repositório é um **orquestrador e template de produção**, não uma cópia integral de todos os projetos upstream. As dependências mantêm suas licenças e são instaladas a partir dos repositórios oficiais.
 - HyperFrames é o motor principal escolhido para evitar manter duas pipelines concorrentes. Remotion, Manim e Explainroo aparecem como alternativas opcionais, não como dependências obrigatórias.
-- O template incluído é um ponto de partida técnico; Claude deve validar a estrutura com `hyperframes check --json --snapshots` antes de renderizar.
+- O template incluído é um ponto de partida técnico; Claude deve rodar check com browser e snapshot --review, inspecionar as folhas de contato e corrigir defeitos antes de renderizar.
+\n\n## Controle de qualidade visual\n\nTodo capítulo passa por browser-based HyperFrames check e snapshot --review. Os artifacts incluem `.docufilm/visual-review/<capítulo>/review-beats.jpg`, `review-phone.jpg`, `review-seam-*.jpg` e relatórios JSON. Consulte o visual lock. A aprovação automatizada não substitui a revisão humana do MP4 completo.\n
