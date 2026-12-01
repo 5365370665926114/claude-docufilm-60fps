@@ -9,7 +9,6 @@
   },
   "scripts": {
     "check": "hyperframes check --json --snapshots",
-    "doctor": "hyperframes doctor",
     "test:render": "node --test scripts/tests/*.test.mjs",
     "render:pilot": "node scripts/render-pipeline.mjs --project project-template --quality draft --workers 1",
     "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",
