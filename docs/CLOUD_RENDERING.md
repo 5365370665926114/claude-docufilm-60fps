@@ -8,7 +8,7 @@ The AI coding agent prepares the episode in its cloud workspace. A separate, rep
 2. Each renderable chapter must contain its own `index.html`, compositions and local assets. Shared assets belong in `episodes/<slug>/assets/`.
 3. Commit and push the episode files to a branch. Do not commit generated MP4s.
 4. In GitHub, open **Actions → Cloud render → Run workflow**. Select the branch, enter the episode path (for example `episodes/communism-5-minutes`) and choose `standard` for iteration or `high` for final output.
-5. Download the `docufilm-<run>` artifact. It contains chapter renders and, for multi-chapter episodes, `final.mp4`.
+5. Download the `docufilm-<run>` artifact. It contains the individual chapter renders and `final.mp4` for both single-chapter and multi-chapter episodes.
 
 The workflow runs on a GitHub-hosted Ubuntu runner, installs Node.js and FFmpeg, verifies Docker and renders with the pinned HyperFrames CLI in Docker mode. This execution environment is independent of Claude Web's coding sandbox.
 
