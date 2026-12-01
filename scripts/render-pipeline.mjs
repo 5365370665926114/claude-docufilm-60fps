@@ -167,7 +167,7 @@ export async function runVisualReview(project, episode, key, opts = { check: tru
     console.log(`[QC] Review contact sheets: ${key}`);
     const previous = await fs.readdir(reviewDir);
     for (const name of previous) {
-      if (/^review-.*\\.(jpg|jpeg|png)$/i.test(name) || name === "snapshot-report.json") {
+      if (/^review-.*\.(jpg|jpeg|png)$/i.test(name) || name === "snapshot-report.json") {
         await fs.rm(path.join(reviewDir, name), { force: true });
       }
     }
@@ -181,7 +181,7 @@ export async function runVisualReview(project, episode, key, opts = { check: tru
       if (!(await exists(path.join(reviewDir, required)))) throw new Error(`Missing visual review sheet: ${path.join(reviewDir, required)}`);
     }
     const names = await fs.readdir(reviewDir);
-    const seams = names.filter(name => /^review-seam-.*\\.jpg$/i.test(name)).length;
+    const seams = names.filter(name => /^review-seam-.*\.jpg$/i.test(name)).length;
     console.log(`[QC OK] ${key}: beats + phone + ${seams} seam sheet(s)`);
   }
   return reviewDir;
