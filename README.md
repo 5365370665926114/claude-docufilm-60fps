@@ -28,6 +28,16 @@ Este repositório reúne a direção de arte extraída dos dois vídeos de refer
 
 Detalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.
 
+## Lote diário: três vídeos de 30 minutos
+
+Para produzir três episódios no mesmo lote, cada pasta deve ter até seis capítulos independentes. Use o prompt em [DAILY_BATCH_PROMPT.md](DAILY_BATCH_PROMPT.md) e as instruções em [docs/DAILY_THROUGHPUT.md](docs/DAILY_THROUGHPUT.md).
+
+Depois de enviar os três episódios para uma branch, abra **Actions → Daily batch render → Run workflow** e informe:
+~~~json
+["episodes/video-01","episodes/video-02","episodes/video-03"]
+~~~
+O workflow distribui até 18 capítulos em runners separados e monta os três masters. O limite de duas horas é uma meta a medir, não uma garantia: o primeiro lote real será o benchmark.
+
 ## Instalação opcional — Windows 10/11
 
 Pré-requisitos recomendados:
