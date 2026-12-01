@@ -8,7 +8,7 @@ import {
   focusCamera,
   seededPoints,
   nodeDiagram
-} from "../components/diplomata-motion.js";
+} from "../../src/components/diplomata-motion.js";
 
 function fakeGsap() {
   const calls = [];
