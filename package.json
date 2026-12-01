@@ -3,15 +3,22 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Cloud-first documentary motion graphics pipeline for HyperFrames at 1920x1080 60fps",\n  "engines": {\n    "node": ">=22.19.0"\n  },
+  "description": "Cloud-first documentary motion graphics pipeline for HyperFrames at 1920x1080 60fps",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
-    "check": "hyperframes check --json --snapshots",\n    "doctor": "hyperframes doctor",\n    "test:render": "node --test scripts/tests/*.test.mjs",
+    "check": "hyperframes check --json --snapshots",
+    "doctor": "hyperframes doctor",
+    "test:render": "node --test scripts/tests/*.test.mjs",
     "render:pilot": "node scripts/render-pipeline.mjs --project project-template --quality draft --workers 1",
-    "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",\n    "render:episode": "node scripts/render-pipeline.mjs"
+    "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",
+    "render:episode": "node scripts/render-pipeline.mjs --episode"
   },
   "dependencies": {
     "d3": "latest",
     "gsap": "latest",
-    "roughjs": "latest",\n    "hyperframes": "0.10.4"
+    "roughjs": "latest",
+    "hyperframes": "0.10.4"
   }
 }
