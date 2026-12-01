@@ -13,6 +13,7 @@ Este repositório reúne a direção de arte do pacote Diplomata_Guerra_Fria env
 - `docs/DIPLOMATA_VISUAL_LOCK.md`: autoridade visual primária extraída do ZIP enviado; paleta, personagem, composição, movimento e QA.\n- `docs/REFERENCE_ANALYSIS.md`: análise das 40 cenas de referência e separação entre design e fatos.
 - `docs/STYLE_GUIDE.md` e `config/visual-style.json`: tokens visuais oficiais, validados em CI.\n- `scripts/validate-style-contract.mjs`: impede divergência entre paleta, canvas, template e configuração.
 - `CLAUDE.md` e skills locais em `.claude/skills/` para orientar análise, produção, cenas, áudio e revisão.
+- `src/components/diplomata-motion.js`: helpers GSAP determinísticos para linhas, contadores, diagramas, câmera e partículas com seed.
 - `project-template/`: composição HyperFrames de demonstração alinhada ao Diplomata: grade navy, ciano, hero number amarelo, headline branca e alvo vermelho.
 - Sistema de busca/download de imagens documentais (`scripts/media_assets.py`) com Wikimedia Commons, Library of Congress, Openverse e NASA; cria contact sheets, exige aprovação, salva sidecars de direitos e gera créditos.
 - Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação no GitHub.
