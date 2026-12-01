@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { parseArgs, discoverProjects, fingerprint, ROOT } from "../render-pipeline.mjs";
+import { parseArgs, discoverProjects, fingerprint, resolveInsideRepo, ROOT } from "../render-pipeline.mjs";
 
 test("parses a cloud episode render with safe defaults", () => {
   const args = parseArgs(["--episode", "episodes/demo", "--docker"]);
@@ -57,4 +57,9 @@ test("fingerprint changes with source but ignores render output and browser cach
 
 test("derives repository root from the script file", () => {
   assert.ok(ROOT.endsWith("claude-docufilm-60fps") || ROOT.endsWith("docufilm-update"));
+});
+
+test("rejects workflow paths that escape the repository", () => {
+  assert.equal(resolveInsideRepo("episodes/demo"), path.join(ROOT, "episodes", "demo"));
+  assert.throws(() => resolveInsideRepo("../outside"), /inside the repository/);
 });
