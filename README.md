@@ -19,7 +19,16 @@ Este repositório reúne a direção de arte extraída dos dois vídeos de refer
 - `package.json` com GSAP, D3 e Rough.js para expandir a biblioteca de componentes.
 - Catálogo de projetos upstream e licenças em `docs/UPSTREAM_REPOSITORIES.md` e `docs/ASSET_AND_LICENSE_POLICY.md`.
 
-## Fluxo recomendado — agente na nuvem + render cloud\n\n1. Peça ao agente de IA para criar o episódio em `episodes/<slug>/`, com capítulos HyperFrames independentes.\n2. Envie os arquivos do episódio para uma branch do repositório. Não envie MP4s renderizados.\n3. No GitHub, abra **Actions → Cloud render → Run workflow**, selecione a branch e informe a pasta do episódio (por exemplo `episodes/comunismo-5-minutos`).\n4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações e publica os MP4s como artifact para download.\n\nDetalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.\n\n## Instalação opcional — Windows 10/11
+## Fluxo recomendado — agente na nuvem + render cloud
+
+1. Peça ao agente de IA para criar o episódio em `episodes/<slug>/`, com capítulos HyperFrames independentes.
+2. Envie os arquivos do episódio para uma branch do repositório. Não envie MP4s renderizados.
+3. No GitHub, abra **Actions → Cloud render → Run workflow**, selecione a branch e informe a pasta do episódio (por exemplo `episodes/comunismo-5-minutos`).
+4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações e publica os MP4s como artifact para download.
+
+Detalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.
+
+## Instalação opcional — Windows 10/11
 
 Pré-requisitos recomendados:
 
@@ -38,18 +47,12 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 O bootstrap verifica as ferramentas, instala GSAP/D3/Rough.js, instala Pillow para contact sheets/preparação de imagens e oferece a instalação das skills upstream. O processo pede confirmação quando necessário. O uso do HyperFrames não requer GPU dedicada, mas exportar 1080p/60 FPS em episódios longos pode demorar em CPUs antigas; mantenha `-Workers 1` no primeiro teste.
 
-## Publicar como repositório GitHub privado
+## GitHub Actions e entrega
 
-O repositório remoto ainda não foi criado nesta sessão. A integração GitHub disponível permite trabalhar em repositórios existentes, mas não expõe a criação de um novo repositório; por isso, o script abaixo cria o remoto diretamente na sua conta depois da autenticação.
+Este repositório já está conectado ao GitHub. Para renderizar um episódio, publique a pasta `episodes/<slug>/` em uma branch e use **Actions → Cloud render → Run workflow**. O workflow executa a renderização em nuvem e disponibiliza os MP4s como artifact, sem gravá-los no histórico Git.
 
-O pacote local já está pronto. Para criar o repositório remoto na sua conta, instale o [GitHub CLI](https://cli.github.com/), autentique com `gh auth login` e rode:
-
-```powershell
-.\scripts\publish-to-github.ps1
-```
-
-O script cria `claude-docufilm-60fps` como **privado** e envia o conteúdo, inclusive os dois vídeos de referência. Ao terminar, imprime a URL do novo repositório. Não mude para público sem confirmar que você tem direito de redistribuir esses vídeos.
-
+Consulte [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md) para o passo a passo, cache e retomada de capítulos.
+ 
 ## Como pedir um episódio
 
 No seu agente de IA, com acesso ao repositório:
@@ -106,4 +109,4 @@ O kit não redistribui música nem arquivos do Mixkit/Pixabay. A skill de SFX up
 
 - O repositório é um **orquestrador e template de produção**, não uma cópia integral de todos os projetos upstream. As dependências mantêm suas licenças e são instaladas a partir dos repositórios oficiais.
 - HyperFrames é o motor principal escolhido para evitar manter duas pipelines concorrentes. Remotion, Manim e Explainroo aparecem como alternativas opcionais, não como dependências obrigatórias.
-- O template incluído é um ponto de partida técnico; Claude deve validar a estrutura com `hyperframes lint`, `check` e `snapshot` antes de renderizar.
+- O template incluído é um ponto de partida técnico; Claude deve validar a estrutura com `hyperframes check --json --snapshots` antes de renderizar.
