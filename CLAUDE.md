@@ -16,7 +16,14 @@ Produzir documentários narrados com motion graphics vetorial 2D, diagramas, map
 - Episódios longos: dividir por capítulos e cenas; nunca tentar renderizar um documentário inteiro de 20–30 minutos em uma única composição durante o primeiro ciclo.
 - Tudo precisa ser determinístico por frame: sem `Date.now()`, `Math.random()` sem seed, timers, fetch de rede no render ou animações infinitas.
 
-## Execução em ambiente cloud\n\n- O agente de IA é responsável por pesquisa, roteiro, storyboard, assets, composições e revisão documental. Não dependa de renderização final dentro da sandbox do agente.\n- Para render pesado, entregue os arquivos do episódio em uma branch e use `.github/workflows/render-cloud.yml` (ver `docs/CLOUD_RENDERING.md`).\n- O workflow usa `scripts/render-pipeline.mjs`: cache por fingerprint, render por capítulo, retomada após falhas, validação via `ffprobe` e montagem do master.\n- Se a sandbox atual tiver Chrome, FFmpeg e RAM suficientes, um piloto local pode ser feito; a falta desses recursos não deve bloquear a pré-produção nem ser mascarada como render concluído.\n\n## Fluxo obrigatório
+## Execução em ambiente cloud
+
+- O agente de IA é responsável por pesquisa, roteiro, storyboard, assets, composições e revisão documental. Não dependa de renderização final dentro da sandbox do agente.
+- Para render pesado, entregue os arquivos do episódio em uma branch e use `.github/workflows/render-cloud.yml` (ver `docs/CLOUD_RENDERING.md`).
+- O workflow usa `scripts/render-pipeline.mjs`: cache por fingerprint, render por capítulo, retomada após falhas, validação via `ffprobe` e montagem do master.
+- Se a sandbox atual tiver Chrome, FFmpeg e RAM suficientes, um piloto local pode ser feito; a falta desses recursos não deve bloquear a pré-produção nem ser mascarada como render concluído.
+
+## Fluxo obrigatório
 
 1. **Inspeção:** confira `references/reference-manifest.json`; veja os contact sheets e, quando necessário, abra os MP4 locais para entender ritmo, composição e recorrência de elementos. Não trate os arquivos de 30 FPS como referência de cadência de destino: nosso alvo é 60 FPS.
 2. **Pesquisa:** busque fontes primárias para alegações factuais. Mantenha cada alegação ligada a URL, instituição, data e trecho de suporte em `FACT-CHECK.md`. Não invente estatísticas, falas, documentos, imagens históricas ou pensamentos de pessoas.
