@@ -2,21 +2,21 @@
 
 **Kit cloud-first para produzir documentários explicativos em motion graphics com agentes de IA e renderização em nuvem — 1920×1080, 60 FPS.**
 
-Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização no Windows, e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
+Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização local opcional e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
 
 > **Comece por `CLAUDE.md`.** Use Claude Web ou outro agente conectado ao repositório para preparar o episódio. A renderização pesada deve rodar separadamente pelo GitHub Actions, não depender da sandbox do agente.
 
 ## O que já está dentro
 
-- Os dois MP4 de referência enviados nesta conversa, guardados em `references/source-videos/`.
+- Contact sheets e manifesto das duas referências visuais; os MP4s originais devem ser disponibilizados ao agente no workspace do episódio, sem publicar cópias sem direitos.
 - Dez contact sheets (cinco por referência) em `references/contact-sheets/` para inspeção rápida.
 - `docs/REFERENCE_ANALYSIS.md`: propriedades técnicas observadas e análise visual.
 - `docs/STYLE_GUIDE.md` e `config/visual-style.json`: regras para manter a aparência consistente.
 - `CLAUDE.md` e skills locais em `.claude/skills/` para orientar análise, produção, cenas, áudio e revisão.
 - `project-template/`: composição HyperFrames de demonstração com cena de diagrama animado.
 - Sistema de busca/download de imagens documentais (`scripts/media_assets.py`) com Wikimedia Commons, Library of Congress, Openverse e NASA; cria contact sheets, exige aprovação, salva sidecars de direitos e gera créditos.
-- Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação privada no GitHub.
-- `package.json` com GSAP, D3 e Rough.js para expandir a biblioteca de componentes.
+- Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação no GitHub.
+- `package.json` com HyperFrames 0.10.4, GSAP, D3 e Rough.js.
 - Catálogo de projetos upstream e licenças em `docs/UPSTREAM_REPOSITORIES.md` e `docs/ASSET_AND_LICENSE_POLICY.md`.
 
 ## Fluxo recomendado — agente na nuvem + render cloud
@@ -36,7 +36,7 @@ Pré-requisitos recomendados:
 - Git.
 - FFmpeg + ffprobe no `PATH`.
 - Python **3.10+** (usado pelo pipeline de sound design).
-- Claude Code instalado e autenticado.
+- Um agente de IA com acesso ao repositório (para o fluxo cloud).
 
 Abra PowerShell nesta pasta:
 
