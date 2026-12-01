@@ -13,9 +13,10 @@ test("parses a cloud episode render with safe defaults", () => {
   assert.equal(args.docker, true);
   assert.equal(args.check, true);
   assert.equal(args.concat, true);
+  assert.equal(args.visualReview, true);
 });
 
-test("rejects conflicting options and unsupported values", () => {
+test("visual review can be skipped only with an explicit flag", () => {\n  const args = parseArgs(["--project", "project-template", "--skip-visual-review"]);\n  assert.equal(args.visualReview, false);\n});\n\ntest("rejects conflicting options and unsupported values", () => {
   assert.throws(() => parseArgs(["--episode", "episodes/demo", "--project", "project-template"]), /not both/);
   assert.throws(() => parseArgs(["--episode", "episodes/demo", "--quality", "delivery"]), /draft, standard or high/);
   assert.throws(() => parseArgs(["--project", "project-template", "--workers", "0"]), /integer from 1 to 8/);
