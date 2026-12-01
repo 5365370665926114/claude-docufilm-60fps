@@ -2,7 +2,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$ProjectPath,
   [string]$OutputPath = '',
-  [ValidateSet('draft','looks','delivery','high')][string]$Quality = 'delivery',
+  [ValidateSet('draft','standard','high')][string]$Quality = 'standard',
   [ValidateRange(1,8)][int]$Workers = 1
 )
 $ErrorActionPreference = 'Stop'
