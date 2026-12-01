@@ -52,7 +52,7 @@ Every storyboard row needs:
 3. **Storyboard gate:** no render until the shot sequence tells a coherent story.
 4. **Image gate:** create per-scene asset requests only where genuine images help; review contact sheets and source item pages; approve/download with rights sidecars.
 5. **Pilot gate:** 30–60 sec at 60 FPS; inspect video and contact sheet.
-6. **Chapter gate:** render one chapter at a time; `check`, snapshot and review.
+6. **Chapter gate:** render one chapter at a time; run `hyperframes check --json --snapshots` and review the result.
 7. **Audio gate:** sound cue list, licence check, loudness measurement and human listening.
 8. **Master gate:** concatenate; validate resolution/FPS/duration/audio; inspect opening, chapter joins and ending.
 
