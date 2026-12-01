@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { parseArgs, discoverProjects, fingerprint, resolveInsideRepo, ROOT } from "../render-pipeline.mjs";
 
-test("parses a cloud episode render with safe defaults", () => {
+test("parses a cloud episode render with safe defaults and visual review enabled", () => {
   const args = parseArgs(["--episode", "episodes/demo", "--docker"]);
   assert.equal(args.episode, "episodes/demo");
   assert.equal(args.quality, "standard");
@@ -16,7 +16,12 @@ test("parses a cloud episode render with safe defaults", () => {
   assert.equal(args.visualReview, true);
 });
 
-test("visual review can be skipped only with an explicit flag", () => {\n  const args = parseArgs(["--project", "project-template", "--skip-visual-review"]);\n  assert.equal(args.visualReview, false);\n});\n\ntest("rejects conflicting options and unsupported values", () => {
+test("visual review can be skipped only with an explicit flag", () => {
+  const args = parseArgs(["--project", "project-template", "--skip-visual-review"]);
+  assert.equal(args.visualReview, false);
+});
+
+test("rejects conflicting options and unsupported values", () => {
   assert.throws(() => parseArgs(["--episode", "episodes/demo", "--project", "project-template"]), /not both/);
   assert.throws(() => parseArgs(["--episode", "episodes/demo", "--quality", "delivery"]), /draft, standard or high/);
   assert.throws(() => parseArgs(["--project", "project-template", "--workers", "0"]), /integer from 1 to 8/);
