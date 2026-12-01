@@ -1,0 +1,35 @@
+name: Render pipeline tests
+
+on:
+  push:
+    paths:
+      - "scripts/render-pipeline.mjs"
+      - "scripts/tests/render-pipeline.test.mjs"
+      - "package.json"
+      - ".github/workflows/test-render-pipeline.yml"
+  pull_request:
+    paths:
+      - "scripts/render-pipeline.mjs"
+      - "scripts/tests/render-pipeline.test.mjs"
+      - "package.json"
+      - ".github/workflows/test-render-pipeline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+      - name: Check JavaScript syntax
+        run: node --check scripts/render-pipeline.mjs
+      - name: Run renderer unit tests
+        run: npm run test:render
+      - name: Validate JSON configuration
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('config/video-defaults.json','utf8'))"
