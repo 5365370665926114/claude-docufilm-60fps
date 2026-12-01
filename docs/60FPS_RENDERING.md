@@ -1,6 +1,6 @@
 # 60 FPS rendering contract
 
-HyperFrames' current rendering documentation exposes `--fps 60`; normal video export supports 24, 30 and 60 FPS. GIF output is capped at 30 FPS and is not a high format for this project.
+HyperFrames' current rendering documentation exposes `--fps 60`; normal video export supports 24, 30 and 60 FPS. GIF output is capped at 30 FPS and is not a delivery format for this project.
 
 ## Configuration
 
