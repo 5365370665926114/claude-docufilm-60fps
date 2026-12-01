@@ -237,12 +237,12 @@ async function renderOne(project, episode, state, opts) {
   await saveState(state.file, state);
   console.log(`[RENDER] ${key} | ${opts.quality} | ${opts.workers} worker(s)${opts.docker ? " | Docker" : ""}`);
   try {
-
+    // Fail fast on layout, runtime, contrast and transition problems before the expensive render.
+    if (opts.check || opts.visualReview) await runVisualReview(project, episode, key, opts);
     const args = ["render", project, "--fps", "60", "--quality", opts.quality, "--workers", String(opts.workers), "--output", temp];
     if (opts.docker) args.push("--docker");
     await hyperframes(args);
     const valid = await validateMp4(temp);
-    if (opts.check || opts.visualReview) await runVisualReview(project, episode, key, opts);
     await fs.rm(output, { force: true });
     await fs.rename(temp, output);
     state.chapters[key] = { status: "completed", fingerprint: digest, completedAt: new Date().toISOString(), output: path.relative(episode, output), ...valid, quality: opts.quality, workers: opts.workers, docker: opts.docker, visualReview: opts.visualReview ? "generated" : "skipped" };
