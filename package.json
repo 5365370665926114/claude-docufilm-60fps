@@ -12,7 +12,8 @@
     "test:render": "node --test scripts/tests/*.test.mjs",
     "render:pilot": "node scripts/render-pipeline.mjs --project project-template --quality draft --workers 1",
     "render:final": "node scripts/render-pipeline.mjs --project project-template --quality high --workers 1",
-    "render:episode": "node scripts/render-pipeline.mjs --episode"
+    "render:episode": "node scripts/render-pipeline.mjs --episode",
+    "assemble:episode": "node scripts/assemble-episode.mjs --episode"
   },
   "dependencies": {
     "d3": "latest",
