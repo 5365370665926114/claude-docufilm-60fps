@@ -22,11 +22,11 @@
 
 ## Validation status
 
-- JSON configuration was fetched from the feature branch and parsed successfully.
-- The renderer test suite and syntax check are configured in GitHub Actions. CI has not yet completed on this branch.
+- GitHub Actions CI passed on main commit 0f2bd73376de06705deb49e78d1f4e93ec25eb02.
+- CI ran actionlint 1.7.12 against all workflow files, Node syntax checks for both render scripts, renderer/assembler unit tests and JSON configuration validation.
+- The daily batch workflow has passed static workflow validation, but has not yet been launched with three real episode folders.
 - A full HyperFrames render has not been run from this editing environment.
-- The cloud rendering workflow has not yet been executed; its first manual run will verify runner/Docker integration and create the first actual MP4 artifact.
-- No actual MP4 or human audio review is claimed.
+- No real 30-minute output, end-to-end two-hour batch benchmark or human audio review is claimed.
 
 ## Existing project capabilities
 
