@@ -1,10 +1,10 @@
 # CLAUDE.md — contrato obrigatório de produção
 
-Leia este arquivo antes de qualquer tarefa. Leia também `docs/IMAGE_ASSET_WORKFLOW.md`, `docs/REFERENCE_ANALYSIS.md`, `docs/STYLE_GUIDE.md`, `docs/PRODUCTION_PIPELINE.md`, `docs/UPSTREAM_REPOSITORIES.md`, `docs/ASSET_AND_LICENSE_POLICY.md`, `docs/IMAGE_ACQUISITION.md`, `docs/IMAGE_ASSET_WORKFLOW.md` e os arquivos `config/*.json` relevantes.
+Leia este arquivo antes de qualquer tarefa. A autoridade visual primária é docs/DIPLOMATA_VISUAL_LOCK.md; em caso de conflito, prevalecem o visual lock e config/visual-style.json. Leia também `docs/IMAGE_ASSET_WORKFLOW.md`, `docs/REFERENCE_ANALYSIS.md`, `docs/STYLE_GUIDE.md`, `docs/PRODUCTION_PIPELINE.md`, `docs/UPSTREAM_REPOSITORIES.md`, `docs/ASSET_AND_LICENSE_POLICY.md`, `docs/IMAGE_ACQUISITION.md`, `docs/IMAGE_ASSET_WORKFLOW.md` e os arquivos `config/*.json` relevantes.
 
 ## Missão
 
-Produzir documentários narrados com motion graphics vetorial 2D, diagramas, mapas, gráficos, linhas e ícones animados — tomando as duas referências locais como guia visual, sem copiar roteiros, textos, marcas ou ilustrações exclusivas. O resultado deve parecer uma peça editorial documental, não uma apresentação de slides nem um template genérico de marketing.
+Produzir documentários narrados com motion graphics vetorial 2D, diagramas, mapas, gráficos, linhas e ícones animados — tomando o pacote Diplomata_Guerra_Fria como autoridade visual primária e os vídeos anteriores como referência secundária, sem copiar roteiros, textos, marcas ou ilustrações exclusivas. O resultado deve parecer uma peça editorial documental, não uma apresentação de slides nem um template genérico de marketing.
 
 ## Defaults invioláveis
 
@@ -32,21 +32,18 @@ Produzir documentários narrados com motion graphics vetorial 2D, diagramas, map
 5. **Storyboard:** criar `STORYBOARD.md` com uma linha por cena: id, capítulo, tempo, duração, fala, visual, classe do material, source/sourceUrl, composição, câmera, transição, efeitos, música, SFX e textos na tela.
 6. **Imagens reais:** criar `ASSET-REQUESTS.json` só para cenas que realmente precisam de fotografias, objetos, lugares ou documentos reais. Usar `scripts/media_assets.py search-plan`, revisar contact sheets e páginas originais, aprovar IDs exatos em `APPROVED-ASSETS.json` e executar `download-approved`. Nunca usar o primeiro resultado automaticamente. Todo arquivo precisa do sidecar de direitos e do `ASSET-REGISTER.json`/`CREDITS.md`. Gráficos, mapas de pontos e diagramas continuam sendo desenhados com SVG/dados geográficos, não substituídos por screenshots.
 7. **Style lock:** usar `docs/STYLE_GUIDE.md` e `config/visual-style.json`. Todos os capítulos reutilizam os mesmos tokens, componentes, fontes e movimentos.
-8. **Capítulo piloto:** criar 30–60 segundos, executar `hyperframes check --json --snapshots`, renderizar a 60 FPS em ambiente compatível e inspecionar o MP4/contact sheet. Se a sandbox não tiver browser/recursos, preparar o piloto e enviar para o workflow cloud; nunca alegar que foi renderizado sem validar o arquivo.
+8. **Capítulo piloto:** criar 30–60 segundos; executar `hyperframes check --json --snapshots --at-transitions --frame-check --safe-zone standard` e exigir browserSkipped=false; executar `hyperframes snapshot --review --json`; inspecionar review-beats, review-phone e cada review-seam. Renderizar a 60 FPS em ambiente compatível e inspecionar o MP4. Se a sandbox não tiver browser/recursos, preparar o piloto e enviar para o workflow cloud; nunca alegar aprovação visual sem browser e revisão.
 9. **Produção por capítulos:** cada capítulo gera assets, timeline, render, relatório de revisão e manifesto de direitos. Em um lote de três vídeos, mantenha até seis projetos independentes por episódio para permitir até 18 jobs paralelos.
 10. **Sound design:** planejar cues por cena, usar a skill SFX instalada, verificar a licença de cada item e medir o MP4 final. O usuário deve ouvir os trechos críticos com fones; medições não substituem audição humana.
-11. **QC e entrega:** HyperFrames `check --json --snapshots` (já inclui lint); `ffprobe` confirma 1920×1080 e 60 FPS; medir loudness e true peak; revisar texto, cortes, cenas vazias, áudio e continuidade.
+11. **QC e entrega:** HyperFrames check com browser, --at-transitions, --frame-check e --safe-zone standard; snapshot --review gera folhas de beats, seam e phone; pipeline salva relatórios em .docufilm/visual-review. ffprobe confirma 1920×1080, 60 FPS, H.264 e yuv420p; medir loudness/true peak; revisar texto, cortes, mapas, personagem, cenas vazias, áudio e continuidade.
 
 ## Linguagem visual
 
-- Fundo preto/carvão com halo azul-marinho muito sutil e vinheta discreta.
-- Traços finos, vetoriais, brancos/cinza-azulados; brilho pequeno, nunca neon pesado.
-- Azul/ciano como destaque de dados; amarelo/âmbar para atenção; verde para segurança/confirmação; vermelho para erro/risco.
-- Mapas pontilhados, diagramas de nós, linhas de conexão, ícones lineares, cartões técnicos, cronologias e gráficos animados.
-- Elementos entram por desenho de traço, opacidade, máscara, escala pequena e deslocamento curto. Câmera faz pushes/pulls suaves para guiar a leitura.
-- Deixe espaço negativo. Uma ideia principal por cena. Não encha todos os espaços com partículas ou labels.
-- Tipografia limpa e legível em tela de celular. Use no máximo duas famílias: Inter para texto e IBM Plex Mono/Space Mono para números e metadados.
-- Evite transições chamativas sem causa narrativa, glitches gratuitos, zooms frenéticos, emoji e ícones preenchidos quando a referência pede contorno.
+A autoridade visual é docs/DIPLOMATA_VISUAL_LOCK.md e config/visual-style.json, extraídos do ZIP Diplomata_Guerra_Fria enviado pelo usuário. Use fundo navy #040916, grade discreta de 60 px, ciano #46E1FF, azul #468CFF, branco #EEF4FF, amarelo #FFCE40 e vermelho #FF4854. A composição recorrente pode ter etiqueta ciano, número hero amarelo, headline branca, apoio curto e um elemento visual dominante, mas não transforme todo plano no mesmo template.
+
+Use mapas, timelines, diagramas, gráficos e evidências com motion nativo em SVG/GSAP. Um ponto focal por cena, espaço negativo e brilho local discreto. O personagem Diplomata só pode usar as poses originais aprovadas; sem redesenho, rosto inventado, lip-sync ou deformação. Não o force em temas nos quais não faça sentido.
+
+Não copie os números aproximados, datas, textos ou narrativa do ZIP como fatos: o pacote é referência de design, não fonte documental. Nunca use texto gerado em imagem, dado inventado, mapa incorreto, flicker, clipping, sobreposição não intencional ou transição quebrada.
 
 ## Componentes reutilizáveis primeiro
 
