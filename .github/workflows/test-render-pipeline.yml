@@ -31,7 +31,10 @@ jobs:
           node --check scripts/assemble-episode.mjs
       - name: Run renderer and assembler unit tests
         run: npm run test:render
+      - name: Validate visual style contract
+        run: node scripts/validate-style-contract.mjs
       - name: Validate JSON configuration
         run: |
           node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('config/video-defaults.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('config/visual-style.json','utf8'))"
