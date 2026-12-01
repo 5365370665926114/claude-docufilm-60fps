@@ -3,16 +3,14 @@ name: Render pipeline tests
 on:
   push:
     paths:
-      - "scripts/render-pipeline.mjs"
-      - "scripts/tests/render-pipeline.test.mjs"
+      - "scripts/**"
       - "package.json"
-      - ".github/workflows/test-render-pipeline.yml"
+      - ".github/workflows/**"
   pull_request:
     paths:
-      - "scripts/render-pipeline.mjs"
-      - "scripts/tests/render-pipeline.test.mjs"
+      - "scripts/**"
       - "package.json"
-      - ".github/workflows/test-render-pipeline.yml"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
@@ -25,9 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.19.0
-      - name: Check JavaScript syntax
-        run: node --check scripts/render-pipeline.mjs
-      - name: Run renderer unit tests
+      - name: Check renderer and assembler syntax
+        run: |
+          node --check scripts/render-pipeline.mjs
+          node --check scripts/assemble-episode.mjs
+      - name: Run renderer and assembler unit tests
         run: npm run test:render
       - name: Validate JSON configuration
         run: |
