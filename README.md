@@ -1,25 +1,34 @@
 # Claude DocuFilm 60 FPS
 
-**Kit central para produzir documentários explicativos em motion graphics com Claude Code — 1920×1080, 60 FPS.**
+**Kit cloud-first para produzir documentários explicativos em motion graphics com agentes de IA e renderização em nuvem — 1920×1080, 60 FPS.**
 
-Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização no Windows, e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
+Este repositório reúne a direção de arte extraída dos dois vídeos de referência enviados, um contrato de trabalho para o Claude, um template HyperFrames, componentes SVG/GSAP iniciais, scripts de instalação e renderização local opcional e um catálogo de dependências de código, edição, áudio, SFX, mapas e fontes visuais.
 
-> **Comece por `CLAUDE.md`.** Abra a pasta inteira no Claude Code e peça: “Leia CLAUDE.md e prepare o primeiro episódio seguindo o pipeline do repositório”.
+> **Comece por `CLAUDE.md`.** Use Claude Web ou outro agente conectado ao repositório para preparar o episódio. A renderização pesada deve rodar separadamente pelo GitHub Actions, não depender da sandbox do agente.
 
 ## O que já está dentro
 
-- Os dois MP4 de referência enviados nesta conversa, guardados em `references/source-videos/`.
+- Contact sheets e manifesto das duas referências visuais; os MP4s originais devem ser disponibilizados ao agente no workspace do episódio, sem publicar cópias sem direitos.
 - Dez contact sheets (cinco por referência) em `references/contact-sheets/` para inspeção rápida.
 - `docs/REFERENCE_ANALYSIS.md`: propriedades técnicas observadas e análise visual.
 - `docs/STYLE_GUIDE.md` e `config/visual-style.json`: regras para manter a aparência consistente.
 - `CLAUDE.md` e skills locais em `.claude/skills/` para orientar análise, produção, cenas, áudio e revisão.
 - `project-template/`: composição HyperFrames de demonstração com cena de diagrama animado.
 - Sistema de busca/download de imagens documentais (`scripts/media_assets.py`) com Wikimedia Commons, Library of Congress, Openverse e NASA; cria contact sheets, exige aprovação, salva sidecars de direitos e gera créditos.
-- Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação privada no GitHub.
-- `package.json` com GSAP, D3 e Rough.js para expandir a biblioteca de componentes.
+- Scripts PowerShell para diagnóstico, instalação de skills, dependências de imagem, render 60 FPS, validação, concatenação e publicação no GitHub.
+- `package.json` com HyperFrames 0.10.4, GSAP, D3 e Rough.js.
 - Catálogo de projetos upstream e licenças em `docs/UPSTREAM_REPOSITORIES.md` e `docs/ASSET_AND_LICENSE_POLICY.md`.
 
-## Instalação — Windows 10/11
+## Fluxo recomendado — agente na nuvem + render cloud
+
+1. Peça ao agente de IA para criar o episódio em `episodes/<slug>/`, com capítulos HyperFrames independentes.
+2. Envie os arquivos do episódio para uma branch do repositório. Não envie MP4s renderizados.
+3. No GitHub, abra **Actions → Cloud render → Run workflow**, selecione a branch e informe a pasta do episódio (por exemplo `episodes/comunismo-5-minutos`).
+4. Escolha `standard` para iteração ou `high` para a versão final. O workflow reaproveita capítulos sem alterações e publica os MP4s como artifact para download.
+
+Detalhes e comandos: [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md). O agente prepara roteiro, cenas e código; o runner cloud separado executa o HyperFrames, Chrome e FFmpeg.
+
+## Instalação opcional — Windows 10/11
 
 Pré-requisitos recomendados:
 
@@ -27,7 +36,7 @@ Pré-requisitos recomendados:
 - Git.
 - FFmpeg + ffprobe no `PATH`.
 - Python **3.10+** (usado pelo pipeline de sound design).
-- Claude Code instalado e autenticado.
+- Um agente de IA com acesso ao repositório (para o fluxo cloud).
 
 Abra PowerShell nesta pasta:
 
@@ -38,21 +47,15 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 O bootstrap verifica as ferramentas, instala GSAP/D3/Rough.js, instala Pillow para contact sheets/preparação de imagens e oferece a instalação das skills upstream. O processo pede confirmação quando necessário. O uso do HyperFrames não requer GPU dedicada, mas exportar 1080p/60 FPS em episódios longos pode demorar em CPUs antigas; mantenha `-Workers 1` no primeiro teste.
 
-## Publicar como repositório GitHub privado
+## GitHub Actions e entrega
 
-O repositório remoto ainda não foi criado nesta sessão. A integração GitHub disponível permite trabalhar em repositórios existentes, mas não expõe a criação de um novo repositório; por isso, o script abaixo cria o remoto diretamente na sua conta depois da autenticação.
+Este repositório já está conectado ao GitHub. Para renderizar um episódio, publique a pasta `episodes/<slug>/` em uma branch e use **Actions → Cloud render → Run workflow**. O workflow executa a renderização em nuvem e disponibiliza os MP4s como artifact, sem gravá-los no histórico Git.
 
-O pacote local já está pronto. Para criar o repositório remoto na sua conta, instale o [GitHub CLI](https://cli.github.com/), autentique com `gh auth login` e rode:
-
-```powershell
-.\scripts\publish-to-github.ps1
-```
-
-O script cria `claude-docufilm-60fps` como **privado** e envia o conteúdo, inclusive os dois vídeos de referência. Ao terminar, imprime a URL do novo repositório. Não mude para público sem confirmar que você tem direito de redistribuir esses vídeos.
-
+Consulte [`docs/CLOUD_RENDERING.md`](docs/CLOUD_RENDERING.md) para o passo a passo, cache e retomada de capítulos.
+ 
 ## Como pedir um episódio
 
-No Claude Code, já dentro desta pasta:
+No seu agente de IA, com acesso ao repositório:
 
 ```text
 Leia CLAUDE.md e todos os documentos que ele referencia. Analise as referências locais.
@@ -106,4 +109,4 @@ O kit não redistribui música nem arquivos do Mixkit/Pixabay. A skill de SFX up
 
 - O repositório é um **orquestrador e template de produção**, não uma cópia integral de todos os projetos upstream. As dependências mantêm suas licenças e são instaladas a partir dos repositórios oficiais.
 - HyperFrames é o motor principal escolhido para evitar manter duas pipelines concorrentes. Remotion, Manim e Explainroo aparecem como alternativas opcionais, não como dependências obrigatórias.
-- O template incluído é um ponto de partida técnico; Claude deve validar a estrutura com `hyperframes lint`, `check` e `snapshot` antes de renderizar.
+- O template incluído é um ponto de partida técnico; Claude deve validar a estrutura com `hyperframes check --json --snapshots` antes de renderizar.

@@ -11,7 +11,8 @@
   "audio_channels": 2,
   "render_workers_default": 1,
   "render_quality_preview": "draft",
-  "render_quality_final": "delivery",
+  "render_quality_standard": "standard",
+  "render_quality_final": "high",
   "chapter_rendering": true,
   "minimum_pilot_seconds": 30,
   "recommended_pilot_seconds": 60

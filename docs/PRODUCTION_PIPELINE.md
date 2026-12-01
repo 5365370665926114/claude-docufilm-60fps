@@ -52,7 +52,7 @@ Every storyboard row needs:
 3. **Storyboard gate:** no render until the shot sequence tells a coherent story.
 4. **Image gate:** create per-scene asset requests only where genuine images help; review contact sheets and source item pages; approve/download with rights sidecars.
 5. **Pilot gate:** 30–60 sec at 60 FPS; inspect video and contact sheet.
-6. **Chapter gate:** render one chapter at a time; `check`, snapshot and review.
+6. **Chapter gate:** render one chapter at a time; run `hyperframes check --json --snapshots` and review the result.
 7. **Audio gate:** sound cue list, licence check, loudness measurement and human listening.
 8. **Master gate:** concatenate; validate resolution/FPS/duration/audio; inspect opening, chapter joins and ending.
 
@@ -63,10 +63,10 @@ Use narrative density, not a fixed cut timer. A scene should stay long enough to
 ## Render performance
 
 - First iteration: `--quality draft`, 1 worker.
-- Final: `--fps 60 --quality delivery`, 1 worker initially.
+- Final: `--fps 60 --quality high`, 1 worker initially.
 - Keep project folders and cache on SSD when possible.
 - Avoid 3D/particle-heavy scenes on older CPUs/GPUs; use SVG and CSS transforms.
-- If a chapter fails, rerender only that chapter.
+- If a chapter fails, rerun `scripts/render-pipeline.mjs`; it will reuse completed, valid chapters and retry the failed one.
 - Never interpolate source video without noting it; vector animations should be natively rendered at 60 FPS.
 
 ## Audio pass

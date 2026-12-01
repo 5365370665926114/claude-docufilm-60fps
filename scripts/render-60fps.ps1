@@ -2,7 +2,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$ProjectPath,
   [string]$OutputPath = '',
-  [ValidateSet('draft','looks','delivery','high')][string]$Quality = 'delivery',
+  [ValidateSet('draft','standard','high')][string]$Quality = 'standard',
   [ValidateRange(1,8)][int]$Workers = 1
 )
 $ErrorActionPreference = 'Stop'
@@ -13,12 +13,9 @@ $out = [System.IO.Path]::GetFullPath($OutputPath)
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $out) | Out-Null
 Push-Location $project
 try {
-  npx hyperframes lint
-  if ($LASTEXITCODE -ne 0) { throw 'HyperFrames lint failed.' }
-  npx hyperframes check --json
+  # HyperFrames check includes linting; keep this to one validation pass.
+  npx hyperframes check --json --snapshots
   if ($LASTEXITCODE -ne 0) { throw 'HyperFrames check failed. Fix all errors before rendering.' }
-  npx hyperframes snapshot --review
-  if ($LASTEXITCODE -ne 0) { throw 'HyperFrames snapshot review failed.' }
   npx hyperframes render --fps 60 --quality $Quality --workers $Workers --output $out
   if ($LASTEXITCODE -ne 0) { throw 'HyperFrames render failed.' }
 } finally { Pop-Location }

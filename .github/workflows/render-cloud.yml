@@ -1,0 +1,115 @@
+name: Cloud render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_path:
+        description: Episode folder, e.g. episodes/communism-5-minutes
+        required: true
+        type: string
+      quality:
+        description: Render quality
+        required: true
+        default: standard
+        type: choice
+        options:
+          - standard
+          - high
+      workers:
+        description: Chrome workers (one is recommended for the hosted runner)
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+      force:
+        description: Ignore the chapter cache and render everything again
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docufilm-render-${{ github.ref }}-${{ inputs.episode_path }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render episode in cloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+
+      - name: Restore render cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ inputs.episode_path }}/.docufilm
+            ${{ inputs.episode_path }}/renders
+            ${{ inputs.episode_path }}/final.mp4
+          key: docufilm-${{ inputs.episode_path }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            docufilm-${{ inputs.episode_path }}-${{ github.ref_name }}-
+            docufilm-${{ inputs.episode_path }}-
+
+      - name: Restore npm download cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: docufilm-npm-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            docufilm-npm-${{ runner.os }}-
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Verify Docker
+        run: docker info
+
+      - name: Install pinned project dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Render changed chapters and assemble master
+        env:
+          EPISODE_PATH: ${{ inputs.episode_path }}
+          RENDER_QUALITY: ${{ inputs.quality }}
+          RENDER_WORKERS: ${{ inputs.workers }}
+          FORCE_RENDER: ${{ inputs.force }}
+        run: |
+          args=(--episode "$EPISODE_PATH" --quality "$RENDER_QUALITY" --workers "$RENDER_WORKERS" --docker)
+          if [[ "$FORCE_RENDER" == "true" ]]; then args+=(--force); fi
+          node scripts/render-pipeline.mjs "${args[@]}"
+
+      - name: Upload MP4 renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: docufilm-${{ github.run_number }}
+          path: |
+            ${{ inputs.episode_path }}/renders/
+            ${{ inputs.episode_path }}/final.mp4
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Save render cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ inputs.episode_path }}/.docufilm
+            ${{ inputs.episode_path }}/renders
+            ${{ inputs.episode_path }}/final.mp4
+          key: docufilm-${{ inputs.episode_path }}-${{ github.ref_name }}-${{ github.run_id }}
