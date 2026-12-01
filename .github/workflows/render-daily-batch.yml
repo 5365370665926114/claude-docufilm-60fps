@@ -1,0 +1,173 @@
+name: Daily batch render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes_json:
+        description: 'JSON array with up to 3 episode folders, e.g. ["episodes/video-1","episodes/video-2","episodes/video-3"]'
+        required: true
+        type: string
+      quality:
+        description: Render quality
+        required: true
+        default: standard
+        type: choice
+        options:
+          - standard
+          - high
+      workers:
+        description: Workers per 4-vCPU runner
+        required: true
+        default: "2"
+        type: choice
+        options:
+          - "1"
+          - "2"
+      force:
+        description: Ignore the cache and rebuild every episode
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      episodes: ${{ steps.prepare.outputs.episodes }}
+    steps:
+      - name: Validate episode list
+        id: prepare
+        env:
+          RAW_EPISODES: ${{ inputs.episodes_json }}
+        run: |
+          node --input-type=module <<'NODE'
+          const raw = process.env.RAW_EPISODES;
+          let episodes;
+          try { episodes = JSON.parse(raw); } catch { throw new Error("episodes_json must be a JSON array."); }
+          if (!Array.isArray(episodes) || episodes.length !== 3) {
+            throw new Error("Provide exactly 3 episode folders to use the 3-video daily batch.");
+          }
+          const seen = new Set();
+          for (const episode of episodes) {
+            if (typeof episode !== "string" ||
+                !/^episodes\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(episode)) {
+              throw new Error("Each path must look like episodes/lowercase-slug.");
+            }
+            if (seen.has(episode)) throw new Error("Duplicate episode path: " + episode);
+            seen.add(episode);
+          }
+          const json = JSON.stringify(episodes);
+          const encoded = Buffer.from(json).toString("base64");
+          const decoded = Buffer.from(encoded, "base64").toString("utf8");
+          if (decoded !== json) throw new Error("Failed to encode episode matrix.");
+          const fs = await import("node:fs");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "episodes=" + json + "\n");
+          console.log("Validated 3 episode folders for parallel render.");
+          NODE
+
+  render:
+    needs: validate
+    name: Render ${{ matrix.episode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        episode: ${{ fromJSON(needs.validate.outputs.episodes) }}
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.19.0
+
+      - name: Restore npm download cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.npm
+          key: docufilm-npm-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            docufilm-npm-${{ runner.os }}-
+
+      - name: Restore this episode render cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ matrix.episode }}/.docufilm
+            ${{ matrix.episode }}/renders
+            ${{ matrix.episode }}/final.mp4
+          key: docufilm-${{ matrix.episode }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            docufilm-${{ matrix.episode }}-${{ github.ref_name }}-
+            docufilm-${{ matrix.episode }}-
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify the episode project exists
+        env:
+          EPISODE_PATH: ${{ matrix.episode }}
+        run: |
+          test -d "$EPISODE_PATH"
+          test -f "$EPISODE_PATH/index.html" || find "$EPISODE_PATH/chapters" -mindepth 2 -maxdepth 2 -name index.html -print -quit | grep -q .
+
+      - name: Render this episode on its own runner
+        env:
+          EPISODE_PATH: ${{ matrix.episode }}
+          RENDER_QUALITY: ${{ inputs.quality }}
+          RENDER_WORKERS: ${{ inputs.workers }}
+          FORCE_RENDER: ${{ inputs.force }}
+        run: |
+          args=(--episode "$EPISODE_PATH" --quality "$RENDER_QUALITY" --workers "$RENDER_WORKERS")
+          if [[ "$FORCE_RENDER" == "true" ]]; then args+=(--force); fi
+          node scripts/render-pipeline.mjs "${args[@]}"
+
+      - name: Upload this video's MP4s
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ replace(matrix.episode, '/', '-') }}
+          path: |
+            ${{ matrix.episode }}/renders/*.mp4
+            ${{ matrix.episode }}/final.mp4
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Save this episode render cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ matrix.episode }}/.docufilm
+            ${{ matrix.episode }}/renders
+            ${{ matrix.episode }}/final.mp4
+          key: docufilm-${{ matrix.episode }}-${{ github.ref_name }}-${{ github.run_id }}
+
+  summary:
+    needs: [validate, render]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report batch result
+        env:
+          RENDER_RESULT: ${{ needs.render.result }}
+          EPISODES: ${{ needs.validate.outputs.episodes }}
+        run: |
+          echo "Daily batch result: $RENDER_RESULT"
+          echo "Episode folders: $EPISODES"
+          if [[ "$RENDER_RESULT" != "success" ]]; then
+            echo "::error::One or more episode renders failed. Rerun the workflow; completed episodes will reuse their cache."
+            exit 1
+          fi
