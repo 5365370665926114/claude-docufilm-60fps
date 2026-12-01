@@ -1,55 +1,84 @@
 {
-  "style_name": "dark-documentary-line-art",
+  "style_name": "diplomata-dark-cinematic-infographics",
+  "reference_authority": "docs/DIPLOMATA_VISUAL_LOCK.md",
   "canvas": {
-    "background": "#03060D",
-    "surface": "#08111F",
-    "halo": "radial, subtle, local only"
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "background": "#040916",
+    "grid_step_px": 60,
+    "grid_opacity": 0.12,
+    "halo": "localized radial navy-blue glow behind the active visual only",
+    "supersampling_reference": 2
   },
   "colors": {
-    "line": "#D4DEE9",
-    "muted": "#8190A3",
-    "blue": "#58A6FF",
-    "cyan": "#65D8F2",
-    "amber": "#F3BD55",
-    "green": "#40D99A",
-    "red": "#FF6474",
-    "white": "#F4F7FB"
-  },
-  "stroke_px_1080p": {
-    "primary": 2.2,
-    "secondary": 1.6
+    "navy": "#040916",
+    "cyan": "#46E1FF",
+    "blue": "#468CFF",
+    "white": "#EEF4FF",
+    "yellow": "#FFCE40",
+    "red": "#FF4854",
+    "muted": "#6E87AA",
+    "deep_blue": "#1C3054"
   },
   "typography": {
     "primary": "Inter",
-    "data": "IBM Plex Mono",
-    "fallback": "Arial"
+    "data": "Inter",
+    "fallback": "Arial",
+    "eyebrow": "uppercase, letter-spaced, cyan",
+    "hero_number": "very large, bold, yellow",
+    "headline": "bold white, short and high-contrast",
+    "supporting_copy": "white or muted blue-gray, readable at phone scale",
+    "max_families": 2
+  },
+  "stroke_px_1080p": {
+    "primary": 3,
+    "secondary": 1.6,
+    "grid": 1,
+    "active_glow": 8
   },
   "motion": {
     "fps": 60,
-    "line_draw_seconds": [
-      0.25,
-      1.0
-    ],
-    "icon_reveal_seconds": [
-      0.25,
-      0.45
-    ],
-    "camera_push_scale_percent": [
-      4,
-      10
-    ],
-    "camera_move_seconds": [
-      1,
-      3
-    ]
+    "entrance_frames": [18, 24],
+    "stagger_frames": [6, 10],
+    "camera_drift_percent": [2, 4],
+    "parallax": {
+      "background": 0.3,
+      "graphics": 1.0,
+      "character": 1.3
+    },
+    "accent_pulse_seconds": 2,
+    "line_draw_seconds": [0.3, 1.2],
+    "transitions": "narrative match cuts, masked wipes, map reveals and restrained directional moves"
+  },
+  "character": {
+    "asset_policy": "use only supplied original transparent pose assets when the diplomat character is editorially relevant",
+    "allow_ai_redraw": false,
+    "allow_face_generation": false,
+    "allow_lipsync": false,
+    "allow_distortion": false
+  },
+  "quality_gates": {
+    "browser_check_required": true,
+    "review_contact_sheets_required": true,
+    "phone_scale_review_required": true,
+    "transition_seam_review_required": true,
+    "human_review_required_before_publication": true
   },
   "avoid": [
+    "generic corporate slide layouts",
+    "cards as the default composition",
+    "flat low-contrast gray-blue visual language",
     "purple-primary",
     "emoji",
-    "heavy-neon",
+    "uncontrolled heavy neon",
     "constant-glitch",
     "constant-shake",
-    "random-unseeded-particles",
-    "decorative-fabricated-data"
+    "unseeded-random-particles",
+    "fabricated or unverified data",
+    "text baked into generated images",
+    "distorted character anatomy",
+    "clipped or overlapping text",
+    "flicker and unstable frame-to-frame layout"
   ]
 }

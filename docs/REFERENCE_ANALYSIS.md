@@ -1,47 +1,62 @@
-# Análise dos dois vídeos de referência
+# Análise da referência visual primária
 
-## Dados técnicos dos arquivos recebidos
+## Material analisado
 
-| Referência | Arquivo recebido | Duração | Resolução | FPS real do arquivo | Vídeo | Áudio |
-|---|---|---:|---:|---:|---|---|
-| 01 | `videoplayback (1).mp4` | 21:40,18 | 640×360 | 30 | H.264 | AAC, 44,1 kHz, estéreo |
-| 02 | `videoplayback.mp4` | 24:15,73 | 640×360 | 30 | H.264 | AAC, 44,1 kHz, estéreo |
+O ZIP Diplomata_Guerra_Fria contém quatro folhas de storyboard com 10 cenas cada (40 quadros planejados), 40 frames de referência em 1920×1080, descrições detalhadas de cenas, poses originais do personagem e código Python que demonstra a construção visual.
 
-Os dois arquivos de origem foram medidos com `ffprobe`. O projeto novo é configurado para 1920×1080 a 60 FPS. A referência visual não implica que o arquivo original tenha 60 FPS.
+Arquivos principais no pacote:
+- 01_storyboards/: quatro sequências de storyboard.
+- 02_frames/: 40 frames finais de referência.
+- 03_descricao_das_cenas/descricao_cenas.md: movimento, ritmo, transições e ideias de som.
+- 04_personagem_referencia/: personagem original e poses.
+- 05_codigo_fonte/: implementação visual demonstrativa e tokens de cor.
 
-## Referência 01 — linguagem visual observada
+## Identidade observada
 
-- Fundo predominantemente preto/carvão, com pequenos halos e vinheta azul-marinho atrás de elementos importantes.
-- Cards técnicos com bordas finas e discretas, cantos levemente arredondados e conteúdo visual centralizado.
-- Ícones e figuras humanas esquemáticas em traço branco/cinza, com detalhes mínimos.
-- Azul/ciano para percentuais, contagens, destaques de dados e elementos que precisam ser lidos primeiro.
-- Amarelo/âmbar para interrogação, número de pergunta, alerta ou ponto de atenção.
-- Grupos de pictogramas e pontos para representar população/amostras; mapas e regiões com pontos.
-- Diagramas em sequência, comparações entre grupos e linhas horizontais que conectam etapas.
-- Animação didática: desenhar contorno, revelar ícone, preencher pontos, contar valores e mover foco para uma área específica.
-- Fotografias reais aparecem de forma pontual, em vez de dominar a montagem: há um recorte de apresentador sobre o fundo escuro (aprox. 02:12), uma imagem de edifício emoldurada (aprox. 03:00) e retrato/ícone fotográfico associado a Norberto Bobbio com bandeira (aprox. 04:12). Esses casos justificam um fluxo de busca de fotografias e recortes transparentes, mantendo o motion design como elemento dominante.
+- Fundo azul-marinho quase preto, grade técnica fina e halo azul localizado.
+- Etiquetas ciano em caixa alta e espaçamento amplo.
+- Números hero amarelos grandes, headline branca e texto auxiliar curto.
+- Vermelho vivo para tensão, alvo, conflito e pontos críticos.
+- Azul/ciano para rotas, mapas, dados e conectores.
+- Composições com alvo circular, mapas, timelines, diagramas, ícones e elementos de evidência.
+- Personagem recorrente com recorte escuro e contorno vermelho, sempre baseado nas poses fornecidas.
+- Motion com revelação de linhas, preenchimento de mapas, contador, parallax e câmera suave.
 
-## Referência 02 — linguagem visual observada
+## Tokens extraídos do código de referência
 
-- Mantém o fundo escuro, os contornos luminosos e a composição central da referência 01.
-- Azul/ciano continua presente; verde é usado para validação, integridade, proteção ou estado positivo.
-- Vermelho marca falha, risco ou condição negativa; amarelo marca data, atenção ou dúvida.
-- Elementos recorrentes: mapa pontilhado, teclado/urna, telas, documentos, escudos, sinais de validação, balanças e conectores.
-- A amostragem observada depende muito mais de desenhos vetoriais e diagramas do que de fotografias. Imagens reais devem ser pontuais e ligadas a uma evidência concreta, sem virar uma sequência genérica de stock footage.
-- O conteúdo costuma evoluir por comparação e transformação: um objeto vira outro, um resultado é ampliado, uma sequência é ligada por setas ou linhas.
-- Números e pequenos labels são parte da composição; evitar títulos enormes que transformem tudo em slides.
+| Token | Hex | Uso |
+|---|---|---|
+| Navy | #040916 | canvas |
+| Cyan | #46E1FF | etiquetas/rotas/destaques |
+| Blue | #468CFF | mapas/conexões |
+| White | #EEF4FF | títulos e dados |
+| Yellow | #FFCE40 | número hero/foco |
+| Red | #FF4854 | tensão e risco |
+| Muted | #6E87AA | texto/contexto secundário |
+| Deep blue | #1C3054 | painéis e linhas inativas |
 
-## Síntese: o que copiar como técnica, não como conteúdo
+O código de referência usa grade de 60 px, fonte Inter, supersampling de 2× e pequenos brilhos em elementos ativos. O visual lock documenta como traduzir esses elementos para composições HyperFrames determinísticas.
 
-1. Fundo escuro com bastante respiro.
-2. Formas vetoriais de contorno fino.
-3. Brilho sutil, baixo contraste no halo e cores de dados bem hierarquizadas.
-4. Ícones, mapas, pictogramas, cards, conectores, gráficos e cronologias.
-5. Animação progressiva dos traços e dos dados; zoom/pan suaves.
-6. Uma cena explica uma unidade de raciocínio; cenas consecutivas transformam o mesmo objeto ou conduzem o olhar.
-7. Usar fotos/recortes reais somente quando a narração precisar de uma pessoa, lugar, objeto ou registro visual identificável; manter o restante como desenho vetorial.
-8. Manter o áudio sóbrio; os vídeos recebidos não foram usados para inferir uma biblioteca de música/SFX específica.
+## Movimento observado / descrito
 
-## Contact sheets
+- Entradas com easing de saída, normalmente 18–24 frames.
+- Stagger de aproximadamente 6–10 frames.
+- Drift de câmera de aproximadamente 2–4%.
+- Parallax sugerido: fundo 0,3×, gráficos 1× e personagem 1,3×.
+- Pulso sutil de elementos de acento em ciclos próximos de 2 segundos.
+- Planos curtos e variados, em muitos casos entre 4 e 8 segundos.
+- Revelação por desenho de linha, preenchimento, mapa, zoom e match cut motivado pela narrativa.
 
-Abra `references/contact-sheets/`. Cada folha tem amostras ao longo do vídeo, com timecodes. Para investigação detalhada, extraia frames adicionais diretamente dos MP4, sobretudo em transições complexas.
+Esses números são diretrizes do pacote de referência, não leis rígidas. Ajustar a duração e o movimento conforme a locução.
+
+## Integridade factual
+
+As descrições e os valores do exemplo de Guerra Fria são material de demonstração e contêm aproximações. Eles não são uma fonte documental. Não copiar números, datas, citações, mapas ou alegações sem pesquisa independente e fact-check rastreável.
+
+## Referências antigas
+
+Os dois vídeos analisados anteriormente continuam úteis como referência secundária de ritmo documental e explicação visual. Não devem sobrepor a paleta, a hierarquia tipográfica ou a linguagem composicional do novo pacote Diplomata.
+
+## Conclusão
+
+A referência primária deste projeto passa a ser o pacote Diplomata_Guerra_Fria, interpretado pelo docs/DIPLOMATA_VISUAL_LOCK.md e config/visual-style.json. A meta é igualar a identidade e o ritmo, com layouts mais variados quando o conteúdo exigir, e elevar o controle técnico por auditoria automática e revisão humana das folhas de contato.
