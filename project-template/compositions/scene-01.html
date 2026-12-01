@@ -1,50 +1,65 @@
 <template>
-  <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #03060D; color: #F4F7FB; font-family: Inter, Arial, sans-serif; }
-    .halo { position: absolute; width: 900px; height: 700px; left: 510px; top: 150px; background: radial-gradient(ellipse, rgba(35,92,150,.16), rgba(3,6,13,0) 68%); }
-    .label { font-size: 27px; letter-spacing: 5px; fill: #8190A3; }
-    .headline { font-size: 54px; font-weight: 700; fill: #F4F7FB; }
-    .small { font-size: 23px; fill: #AAB8C8; }
-    .number { font-size: 74px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; fill: #58A6FF; }
-    .line { fill: none; stroke: #D4DEE9; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-    .blue { stroke: #58A6FF; }
-    .amber { stroke: #F3BD55; }
-    .green { stroke: #40D99A; }
-    .node { fill: #03060D; stroke: #58A6FF; stroke-width: 3; }
-    .card { fill: rgba(8,17,31,.72); stroke: rgba(212,222,233,.55); stroke-width: 2; }
-  </style>
-  <div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080">
-    <div class="halo"></div>
-    <svg viewBox="0 0 1920 1080" width="1920" height="1080" aria-label="Diagrama documental animado">
-      <text id="eyebrow" class="label clip" x="190" y="210" data-start="0.2" data-duration="4">DOSSIÊ · EVIDÊNCIAS · ANÁLISE</text>
-      <text id="title" class="headline clip" x="190" y="292" data-start="0.5" data-duration="5">Como as evidências se conectam</text>
-      <rect id="card-a" class="card clip" x="250" y="420" width="330" height="190" rx="18" data-start="1.2" data-duration="7"/>
-      <rect id="card-b" class="card clip" x="795" y="420" width="330" height="190" rx="18" data-start="1.5" data-duration="7"/>
-      <rect id="card-c" class="card clip" x="1340" y="420" width="330" height="190" rx="18" data-start="1.8" data-duration="7"/>
-      <text class="small clip" x="305" y="480" data-start="1.3" data-duration="6">FONTE PRIMÁRIA</text>
-      <text class="small clip" x="850" y="480" data-start="1.6" data-duration="6">VERIFICAÇÃO</text>
-      <text class="small clip" x="1395" y="480" data-start="1.9" data-duration="6">CONCLUSÃO</text>
-      <path id="path-a" class="line blue clip" d="M580 515 H795" stroke-dasharray="215" stroke-dashoffset="215" data-start="2.1" data-duration="3"/>
-      <path id="path-b" class="line blue clip" d="M1125 515 H1340" stroke-dasharray="215" stroke-dashoffset="215" data-start="2.5" data-duration="3"/>
-      <circle id="node-a" class="node clip" cx="685" cy="515" r="12" opacity="0" data-start="3" data-duration="3"/>
-      <circle id="node-b" class="node clip" cx="1230" cy="515" r="12" opacity="0" data-start="3.4" data-duration="3"/>
-      <text id="value" class="number clip" x="795" y="760" data-start="4" data-duration="5">03</text>
-      <text class="small clip" x="930" y="754" data-start="4.2" data-duration="5">ETAPAS DE CONFERÊNCIA</text>
-      <path id="underline" class="line amber clip" d="M190 830 H1730" stroke-dasharray="1540" stroke-dashoffset="1540" data-start="5" data-duration="5"/>
-      <text class="small clip" x="190" y="895" data-start="6" data-duration="5">Demonstração de componente — substitua por fatos e fontes do episódio.</text>
-    </svg>
-  </div>
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo('#eyebrow', {opacity:0, y:10}, {opacity:1, y:0, duration:.35, ease:'power2.out'}, .2);
-    tl.fromTo('#title', {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:'power3.out'}, .5);
-    tl.fromTo(['#card-a','#card-b','#card-c'], {opacity:0, y:18}, {opacity:1, y:0, duration:.45, stagger:.18, ease:'power2.out'}, 1.2);
-    tl.fromTo('#path-a', {strokeDashoffset:215}, {strokeDashoffset:0, duration:.65, ease:'power2.inOut'}, 2.1);
-    tl.fromTo('#path-b', {strokeDashoffset:215}, {strokeDashoffset:0, duration:.65, ease:'power2.inOut'}, 2.5);
-    tl.fromTo(['#node-a','#node-b'], {opacity:0, scale:.5, transformOrigin:'center'}, {opacity:1, scale:1, duration:.25, stagger:.35, ease:'back.out(1.6)'}, 3);
-    tl.fromTo('#value', {opacity:0, y:12}, {opacity:1, y:0, duration:.4, ease:'power2.out'}, 4);
-    tl.fromTo('#underline', {strokeDashoffset:1540}, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}, 5);
-    tl.fromTo('#root .small:last-child', {opacity:0}, {opacity:1, duration:.4}, 6);
-    window.__timelines['scene-01'] = tl;
-  </script>
-</template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#040916;color:#EEF4FF;font-family:Inter,Arial,sans-serif}
+.grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(70,140,255,.095) 1px,transparent 1px),linear-gradient(90deg,rgba(70,140,255,.095) 1px,transparent 1px);background-size:60px 60px;opacity:.72}
+.halo{position:absolute;width:980px;height:860px;right:-60px;top:90px;background:radial-gradient(ellipse,rgba(70,140,255,.17),rgba(28,48,84,.10) 38%,transparent 72%)}
+.red-halo{position:absolute;width:760px;height:760px;right:75px;top:180px;background:radial-gradient(circle,rgba(255,72,84,.10),rgba(255,72,84,.025) 42%,transparent 70%)}
+svg{position:absolute;inset:0;width:1920px;height:1080px}
+.eyebrow{fill:#46E1FF;font-size:22px;font-weight:700;letter-spacing:8px}
+.hero-number{fill:#FFCE40;font-size:220px;font-weight:800;letter-spacing:-10px}
+.hero-word{fill:#EEF4FF;font-size:104px;font-weight:800;letter-spacing:-2px}
+.headline{fill:#EEF4FF;font-size:50px;font-weight:700}
+.support{fill:#C4D2E6;font-size:28px}
+.meta{fill:#6E87AA;font-size:18px;font-weight:600;letter-spacing:4px}
+.cyan-line{fill:none;stroke:#46E1FF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.blue-line{fill:none;stroke:#468CFF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.red-line{fill:none;stroke:#FF4854;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.red-thin{fill:none;stroke:rgba(255,72,84,.58);stroke-width:2}
+.dot{fill:#468CFF;opacity:.45}
+.tag{fill:#46E1FF;font:700 16px Inter,Arial,sans-serif;letter-spacing:3px}
+</style>
+<div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080">
+<div class="grid"></div><div class="halo"></div><div class="red-halo"></div>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="Demonstração da identidade visual documental">
+<defs>
+<radialGradient id="targetFill"><stop offset="0" stop-color="#FF4854" stop-opacity=".34"/><stop offset=".65" stop-color="#FF4854" stop-opacity=".06"/><stop offset="1" stop-color="#FF4854" stop-opacity="0"/></radialGradient>
+<filter id="softCyan" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softRed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g opacity=".55"><circle class="dot" cx="114" cy="112" r="2"/><circle class="dot" cx="172" cy="216" r="1.5"/><circle class="dot" cx="612" cy="140" r="1.5"/><circle class="dot" cx="986" cy="906" r="2"/><circle class="dot" cx="1772" cy="154" r="2"/><circle class="dot" cx="1660" cy="910" r="1.5"/><circle class="dot" cx="1308" cy="94" r="1.5"/><circle class="dot" cx="92" cy="904" r="2"/></g>
+<text id="eyebrow" class="eyebrow clip" x="156" y="170" data-start=".15" data-duration="4.5">DOSSIÊ / CONTEXTO / ANÁLISE</text>
+<path id="eyebrow-line" class="cyan-line clip" d="M156 198H575" stroke-dasharray="419" stroke-dashoffset="419" data-start=".25" data-duration="4.5"/>
+<text id="hero-number" class="hero-number clip" x="142" y="468" data-start=".45" data-duration="5">01</text>
+<text id="hero-word" class="hero-word clip" x="154" y="590" data-start=".7" data-duration="5">O PONTO</text>
+<text id="headline" class="headline clip" x="158" y="688" data-start="1" data-duration="5">Uma história começa com uma pergunta.</text>
+<text id="support-1" class="support clip" x="158" y="750" data-start="1.2" data-duration="5">Cada elemento visual deve explicar a narração.</text>
+<text id="support-2" class="support clip" x="158" y="794" data-start="1.35" data-duration="5">Substitua pelo conteúdo verificado do episódio.</text>
+<g id="target-system" class="clip" data-start=".8" data-duration="8">
+<circle cx="1425" cy="520" r="300" fill="url(#targetFill)"/>
+<circle id="ring-outer" class="red-thin" cx="1425" cy="520" r="270"/>
+<circle id="ring-mid" class="red-line" cx="1425" cy="520" r="205" stroke-dasharray="1288" stroke-dashoffset="1288" filter="url(#softRed)"/>
+<circle class="red-thin" cx="1425" cy="520" r="132"/><circle id="ring-core" cx="1425" cy="520" r="72" fill="none" stroke="#FF4854" stroke-width="2.5"/>
+<circle cx="1425" cy="520" r="9" fill="#FF4854"/>
+<path class="red-thin" d="M1080 520H1770M1425 175V865"/>
+<path id="target-route" class="cyan-line" d="M1155 780C1245 720 1290 650 1350 610S1470 485 1605 355" stroke-dasharray="620" stroke-dashoffset="620" filter="url(#softCyan)"/>
+<circle id="route-point-a" cx="1155" cy="780" r="7" fill="#46E1FF"/><circle id="route-point-b" cx="1605" cy="355" r="7" fill="#46E1FF"/>
+<text class="tag" x="1335" y="205">PONTO DE FOCO</text><text class="meta" x="1330" y="910">DIAGRAMA ILUSTRATIVO</text>
+</g>
+<path id="bottom-rule" class="blue-line clip" d="M156 920H1764" stroke-dasharray="1608" stroke-dashoffset="1608" data-start="2" data-duration="5"/>
+<text id="footer" class="meta clip" x="158" y="965" data-start="2.4" data-duration="4">MODELO VISUAL · NÃO CONTÉM DADOS HISTÓRICOS</text>
+</svg></div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#eyebrow',{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:'power2.out'},.15);
+tl.fromTo('#eyebrow-line',{strokeDashoffset:419},{strokeDashoffset:0,duration:.65,ease:'power2.inOut'},.25);
+tl.fromTo('#hero-number',{opacity:0,y:30,scale:.96,transformOrigin:'left bottom'},{opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},.45);
+tl.fromTo('#hero-word',{opacity:0,y:18},{opacity:1,y:0,duration:.55,ease:'power3.out'},.7);
+tl.fromTo(['#headline','#support-1','#support-2'],{opacity:0,y:12},{opacity:1,y:0,duration:.45,stagger:.12,ease:'power2.out'},1);
+tl.fromTo('#ring-mid',{strokeDashoffset:1288},{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},.8);
+tl.fromTo('#ring-core',{opacity:0,scale:.7,transformOrigin:'center'},{opacity:1,scale:1,duration:.45,ease:'back.out(1.4)'},1.25);
+tl.fromTo('#target-route',{strokeDashoffset:620},{strokeDashoffset:0,duration:1.25,ease:'power2.inOut'},1.55);
+tl.fromTo(['#route-point-a','#route-point-b'],{opacity:0,scale:.5,transformOrigin:'center'},{opacity:1,scale:1,duration:.3,stagger:.35,ease:'power2.out'},2.2);
+tl.fromTo('#bottom-rule',{strokeDashoffset:1608},{strokeDashoffset:0,duration:.9,ease:'power2.inOut'},2);
+tl.fromTo('#footer',{opacity:0},{opacity:1,duration:.35,ease:'none'},2.4);
+window.__timelines['scene-01']=tl;
+</script></template>
